@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Optimize>true</Optimize>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+
+    <PackageId>ShapeKernel</PackageId>
+    <Version>2.0.0</Version>
+    <Authors>Custom Computational Geometry &amp; Propulsion Engineering</Authors>
+    <Description>Modular Parametric ShapeKernel built on top of PicoGK.Aero: LocalFrame &amp; Bishop Frames, Control-Point Splines, 1D/2D Modulations, BasePipe/Cylinder/Box/OgiveSphere/Torus/Lattice, Aerospace L-PBF Components (Flanges, ISO 228-1 BSP Ports, Geodesic/Cylindrical Isogrids, Gyroid/Schwarz TPMS, Regenerative Cooling Jackets) with automatic QEM .STL/.3MF optimization and Open/NM=0/0 audits.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PicoGK.Aero\PicoGK.Aero.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,28 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+
+# Large generated CAD / Voxel binaries (regenerate cleanly via dotnet run)
+Output_STL/
+*.stl
+*.STL
+*.3mf
+*.vdb
+*.cli
+*.log
+*.nupkg
+
+# Python artifacts
+__pycache__/
+*.pyc
+.venv/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+Original_Ref_Inspect.png
