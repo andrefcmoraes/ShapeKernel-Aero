@@ -26,11 +26,11 @@ Sh.Run(args, fDefaultVoxelMM: 0.100f, outDir =>
     using var asm = edf.voxConstructAssembly();
 
     var rDuct  = Sh.ExportPart(asm.DuctIsogrid, Path.Combine(outDir, "MicroEDF_Duct_Isogrid.stl"), AeroMaterial.AlSi10Mg, QemPreset.Metrological);
-    var rRotor = Sh.ExportPart(asm.Rotor7Blade, Path.Combine(outDir, "MicroEDF_Rotor_7Blade.stl"), AeroMaterial.AlSi10Mg, QemPreset.Metrological);
+    var rRotor = Sh.ExportPart(asm.RotorBlades, Path.Combine(outDir, "MicroEDF_Rotor_7Blade.stl"), AeroMaterial.AlSi10Mg, QemPreset.Metrological);
     var rMotor = Sh.ExportPart(asm.MotorE88Ref, Path.Combine(outDir, "MicroEDF_Motor_E88_Ref.stl"), AeroMaterial.SS316L,   QemPreset.Metrological);
 
     double ductAlG  = asm.DuctIsogrid.fMassGrams(AeroMaterial.AlSi10Mg, out double ductCm3);
-    double rotorAlG = asm.Rotor7Blade.fMassGrams(AeroMaterial.AlSi10Mg, out double rotorCm3);
+    double rotorAlG = asm.RotorBlades.fMassGrams(AeroMaterial.AlSi10Mg, out double rotorCm3);
     // Estimate lightweight SLA/PA12 nylon print mass (rho ≈ 1.05 g/cm³) for actual E88 micro-drone test flight!
     double ductPa12G  = ductCm3 * 1.05;
     double rotorPa12G = rotorCm3 * 1.05;

@@ -166,37 +166,37 @@ def main():
         ax.set_facecolor("#0b132b")
 
     fig.suptitle(
-        f"ShapeKernel v2.0 · Micro Jet EDF Ø 30 mm (Motor E88-8520) — Rotor 7 Pás Estilo XAERO + Duto Isogrid 60°",
-        color="#ffffff", fontsize=14.4, fontweight="bold", y=0.968,
+        f"ShapeKernel v2.0 · Micro Jet EDF Ø 30 mm (E88-8520) — Pás BEM NACA a=0,8 (Guo & Zhou, MDPI 2022) + Isogrid 60°",
+        color="#ffffff", fontsize=14.0, fontweight="bold", y=0.968,
     )
 
     render_parts(
         axes[0, 0],
         [(duct, COL_DUCT, 28, 0.26, True), (rotor, COL_ROTOR, 34, 0.32, True)],
-        azim_deg=-152.0, elev_deg=12.0,
-        title="1. Vista Frontal 3/4 (Ângulo XAERO) — 7 Pás Limpas & Spinner Cônico",
-        subtitle=f"Raiz radial limpa (zero gancho invertido) + arco suave p/ frente + folga 0,42 mm",
+        azim_deg=-150.0, elev_deg=14.0,
+        title="1. Vista Frontal 3/4 — Rotor Loft 3D NACA a=0,8 + Duto Isogrid 60°",
+        subtitle=f"Torção hiperbólica BEM + afilamento linear 12%→6% · Folga 0,40 mm",
     )
     render_parts(
         axes[0, 1],
-        [(duct, COL_DUCT, 28, 0.26, True), (rotor, COL_ROTOR, 34, 0.32, True)],
-        azim_deg=-178.0, elev_deg=3.0,
-        title="2. Vista Frontal Direta — Espaçamento, Torção & Concavidade Corrigida",
-        subtitle=f"7 pás NACA arqueadas (46°→24°) · Isogrid 60° conformal · Open/NM = 0/0",
+        [(rotor, COL_ROTOR, 36, 0.34, True)],
+        azim_deg=-148.0, elev_deg=24.0,
+        title="2. Detalhe Amplificado do Rotor (7 Pás NACA a=0,8 Loft Cilíndrico)",
+        subtitle=f"Bordo de ataque arredondado real + bordo de fuga fino + empilhamento 35% corda",
     )
     render_parts(
         axes[1, 0],
         [(duct_cut, COL_DUCT, 24, 0.20, False), (rotor, COL_ROTOR, 32, 0.30, True), (motor, COL_MOTOR, 30, 0.28, True)],
         azim_deg=-90.0, elev_deg=4.0,
-        title="3. Corte Longitudinal — Motor E88 (Ø 8,5×20 mm) & Cone Truncado",
-        subtitle="Eixo Ø 1,0 mm no spinner + 5 estatores deswirl contra-curvados + túnel de fios",
+        title="3. Corte Longitudinal — Motor E88 (Ø 8,5×20 mm) & Estatores NACA a=0,8",
+        subtitle="5 estatores deswirl loftados em NACA a=0,8 + eixo Ø 1,0 mm + túnel de fios",
     )
     render_parts(
         axes[1, 1],
         [(rotor_exp, COL_ROTOR, 34, 0.32, True), (motor_exp, COL_MOTOR, 30, 0.28, True), (duct, COL_DUCT, 28, 0.26, True)],
         azim_deg=-128.0, elev_deg=18.0,
         title="4. Montagem Explodida Axial — Colisão DFA = 0,0000 mm³",
-        subtitle=f"Rotor 7 Pás ({mb_r:.2f} MB) → Motor E88-8520 → Duto Isogrid 60° ({mb_d:.2f} MB)",
+        subtitle=f"Rotor BEM ({mb_r:.2f} MB) → Motor E88-8520 → Duto Isogrid 60° ({mb_d:.2f} MB)",
     )
 
     plt.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.02, wspace=0.05, hspace=0.16)

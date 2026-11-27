@@ -19,8 +19,8 @@ ShapeKernel v2.0  (Parametric Engineering Geometry & Exact ||∇d||=1 SDF Module
       Gyroid · Schwarz-P (Schwarz) · Diamond (Schwarz-D) · Split-P · Lidinoid
       Topologies: TPMS Sheet-Based (uniform wall) & TPMS Skeletal-Based (calibrated relative density)
       Mapping: 3D Cartesian, Cylindrical Polar, anisotropic cells & functional grading
-  • Turbomachinery & Propulsion EDF: MicroJetEdf (7-blade XAERO-inspired swept rotor, conical spinner,
-      5 counter-cambered deswirl stators, elliptical bellmouth, converging nozzle & conformal 60° Isogrid duct)
+  • Turbomachinery & Propulsion EDF: MicroJetEdf + NacaAirfoilA08 (BEM hyperbolic pitch/chord + exact 3D cylindrical
+      NACA a=0.8 airfoil lofted rotor & deswirl stators per Guo & Zhou 2022, elliptical bellmouth, converging nozzle & conformal 60° Isogrid duct)
   • Hermetic Pressure Components: HermeticORingGland (AS568/ISO 3601), HelicalThreadOps (ISO Metric),
       SymmetricTaperedCylindricalIsogrid & HermeticN2OOpener (triple-seal 8g N2O cartridge piercer)
   • MeridianSdfGrid2D (parallel 15–35 µm Euclidean 2D SDF) & RocketChamberMeridian
@@ -53,7 +53,7 @@ Exact analytic partial-derivative normalization ($d \approx f / \|\nabla f\|$) a
 ![12-Vase Collection — Orthogrids & Complete TPMS Sheet vs Skeletal](docs/images/ShapeKernel_Vase_Collection_12x.png)
 
 ### 2. Micro Jet EDF Ø 30 mm for E88 Coreless Motor (`ShapeKernel.MicroJetEdf`)
-Compact Ø 30 mm Electric Ducted Fan built for E88 micro-drone motors (`E88-8520` default + `--716` preset for Ø 26 mm `E88-716`) featuring a 7-blade XAERO-inspired swept cambered rotor (`46° → 24°` free-vortex twist, clean radial root + truncated conical spinner), 5 counter-cambered deswirl stators, elliptical intake bellmouth, converging jet exhaust nozzle (`82%` FSA), central motor pod with rear wire tunnel, and conformal **60° Equilateral Aerospace Isogrid** outer shell — **`0.100 mm` voxel, `-92.6%` QEM (`RMS = 1.4–1.6 µm`, `Open/NM = 0/0`, `Shells = 1`, `11.00 g` PA12/Resin total, `0.0000 mm³` DFA clash, `0.42 mm` tip clearance)**.
+Compact Ø 30 mm Electric Ducted Fan built for E88 micro-drone motors (`E88-8520` default + `--716` preset for Ø 26 mm `E88-716`) implementing the **BEM + NACA $a = 0.8$ meanline** blade methodology from **[Guo & Zhou, *MDPI Aerospace* 2022, 9(5), 241](https://www.mdpi.com/2226-4310/9/5/241)**: exact 3D cylindrical stream-surface airfoil lofting (linear `13.5% → 8.0%` root-to-tip thickness taper, hyperbolic BEM pitch twist, 35% chord CG stacking, truncated conical spinner), 5 lofted NACA $a = 0.8$ deswirl stators, elliptical intake bellmouth, converging jet exhaust nozzle (`82%` FSA), central motor pod with rear wire tunnel, and conformal **60° Equilateral Aerospace Isogrid** outer shell — **`0.100 mm` voxel, `-92.0%` to `-93.1%` QEM (`RMS = 1.4–1.6 µm`, `Open/NM = 0/0`, `Shells = 1`, `10.98 g` PA12/Resin total, `0.0000 mm³` DFA clash, `0.40 mm` tip clearance)**.
 
 ![Micro Jet EDF E88 4-Panel Showcase](docs/images/MicroJetEdf_E88_Showcase.png)
 
