@@ -2,9 +2,9 @@
 // ShapeKernel — Aerospace L-PBF Feature Builders:
 //   - BaseFlange          (Bolted circular/scalloped aerospace mounting flanges)
 //   - BaseBspPort         (ISO 228-1 G 1/8" .. G 1" boss + bore + 45° teardrop)
-//   - BaseIsogridShell    (Exact O(1) Geodesic Spherical & 60° Cylindrical Isogrid)
-//   - BaseTpmsVolume      (Gyroid, Schwarz-D, Schwarz-P sheet & skeletal lattices!)
+//   - BaseIsogridShell    (Exact O(1) Geodesic Spherical Isogrid)
 //   - BaseCoolingJacket   (Helical regenerative cooling channels on any contour!)
+//   (See LatticesAndOrthogrids.cs for Orthogrids & full Sheet/Skeletal TPMS!)
 // =============================================================================
 
 using System;
@@ -13,8 +13,6 @@ using PicoGK;
 
 namespace ShapeKernel
 {
-    public enum TpmsType { Gyroid, SchwarzD, SchwarzP }
-
     /// <summary>
     /// Aerospace bolted flange with automatic N× bolt holes on BCD + optional scalloped weight-relief pockets.
     /// </summary>
@@ -190,78 +188,6 @@ namespace ShapeKernel
             using var vOuter = voxConstructOuter();
             using var vInner = new BaseOgiveSphere(m_frame, m_rIn).voxConstruct();
             return vOuter - vInner;
-        }
-    }
-
-    /// <summary>
-    /// Triply Periodic Minimal Surface (TPMS) Generator: Gyroid, Schwarz-D (Diamond), or Schwarz-P!
-    /// Creates ultra-high-surface-area L-PBF heat-exchanger cores &amp; lightweight structural infills bounded by any <see cref="Voxels"/> mask.
-    /// </summary>
-    public sealed class BaseTpmsVolume
-    {
-        private readonly TpmsType m_type;
-        private readonly float m_cellSizeMM;
-        private readonly float m_wallThickMM;
-        private readonly bool m_sheetMode;
-
-        public BaseTpmsVolume(TpmsType type, float cellSizeMM = 12.0f, float wallThickMM = 1.2f, bool sheetMode = true)
-        {
-            m_type = type;
-            m_cellSizeMM = MathF.Max(cellSizeMM, 2.0f);
-            m_wallThickMM = MathF.Max(wallThickMM, 0.4f);
-            m_sheetMode = sheetMode;
-        }
-
-        private sealed class TpmsField : IImplicit
-        {
-            private readonly TpmsType m_type;
-            private readonly float m_k, m_isoHalf, m_gradNorm;
-            private readonly bool m_sheet;
-
-            public TpmsField(TpmsType type, float cellSizeMM, float wallThickMM, bool sheet)
-            {
-                m_type = type;
-                m_k = (2.0f * MathF.PI) / cellSizeMM;
-                // Normalize implicit gradient so |grad(f)| ≈ 1 in mm!
-                m_gradNorm = type switch
-                {
-                    TpmsType.Gyroid   => 1.25f * m_k,
-                    TpmsType.SchwarzD => 1.15f * m_k,
-                    _                 => 1.00f * m_k
-                };
-                m_isoHalf = 0.5f * wallThickMM;
-                m_sheet = sheet;
-            }
-
-            public float fSignedDistance(in Vector3 pRaw)
-            {
-                Vector3 p = AeroSdf.PhaseShift(pRaw);
-                float x = p.X * m_k, y = p.Y * m_k, z = p.Z * m_k;
-                float val = m_type switch
-                {
-                    TpmsType.Gyroid =>
-                        MathF.Sin(x) * MathF.Cos(y) + MathF.Sin(y) * MathF.Cos(z) + MathF.Sin(z) * MathF.Cos(x),
-                    TpmsType.SchwarzD =>
-                        MathF.Sin(x) * MathF.Sin(y) * MathF.Sin(z)
-                      + MathF.Sin(x) * MathF.Cos(y) * MathF.Cos(z)
-                      + MathF.Cos(x) * MathF.Sin(y) * MathF.Cos(z)
-                      + MathF.Cos(x) * MathF.Cos(y) * MathF.Sin(z),
-                    _ => // Schwarz-P
-                        MathF.Cos(x) + MathF.Cos(y) + MathF.Cos(z)
-                };
-                float dApproxMM = val / m_gradNorm;
-                return m_sheet ? (MathF.Abs(dApproxMM) - m_isoHalf) : (dApproxMM - m_isoHalf);
-            }
-        }
-
-        /// <summary>Intersects the continuous TPMS field cleanly inside <paramref name="vBoundingDomain"/>.</summary>
-        public Voxels voxConstructInside(Voxels vBoundingDomain)
-        {
-            BBox3 box = vBoundingDomain.oCalculateBoundingBox();
-            // Slightly expand bbox by 2 mm to prevent boundary artifacts before exact OpenVDB intersection
-            BBox3 expBox = new BBox3(box.vecMin - new Vector3(2.0f), box.vecMax + new Vector3(2.0f));
-            using var vTpms = new Voxels(new TpmsField(m_type, m_cellSizeMM, m_wallThickMM, m_sheetMode), expBox);
-            return vTpms & vBoundingDomain;
         }
     }
 

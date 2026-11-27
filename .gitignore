@@ -25,4 +25,9 @@ __pycache__/
 # OS & temporary files
 .DS_Store
 Thumbs.db
+imgui.ini
 Original_Ref_Inspect.png
+
+# Keep rendered showcase PNGs exclusively inside docs/images/
+*.png
+!docs/images/*.png
