@@ -7,7 +7,7 @@ Industrial Computational Geometry & Aerospace Propulsion Kernel in **C# / .NET**
 ## Architecture (3-Layer Stack)
 
 ```text
-Your Application (ShapeKernel.MicroJetEdf, ShapeKernel.N2OOpener, OrganicN2OSphereTank, ShapeKernel.V2Showcase, ShapeKernel.Samples, ...)
+Your Application (ShapeKernel.HybridRocketChamber, ShapeKernel.MicroJetEdf, ShapeKernel.N2OOpener, OrganicN2OSphereTank, ShapeKernel.V2Showcase, ShapeKernel.Samples, ...)
        │  Single reference: <ProjectReference Include="..\ShapeKernel\ShapeKernel.csproj" />
        ▼
 ShapeKernel v2.0  (Parametric Engineering Geometry & Exact ||∇d||=1 SDF Modules)
@@ -23,7 +23,8 @@ ShapeKernel v2.0  (Parametric Engineering Geometry & Exact ||∇d||=1 SDF Module
       3D cylindrical NACA a=0.8 lofted rotor/stators for ANY EDF diameter per Guo & Zhou 2022) + MicroJetEdf (conformal 60° Isogrid duct)
   • Hermetic Pressure Components: HermeticORingGland (AS568/ISO 3601), HelicalThreadOps (ISO Metric),
       SymmetricTaperedCylindricalIsogrid & HermeticN2OOpener (triple-seal 8g N2O cartridge piercer)
-  • MeridianSdfGrid2D (parallel 15–35 µm Euclidean 2D SDF) & RocketChamberMeridian
+  • MeridianSdfGrid2D (parallel 15–35 µm Euclidean 2D SDF), RocketChamberMeridian & HybridHeatSinkChamber
+      (non-regenerative variable Bartz thermal wall, Draco-class C¹ convergent + Rao parabolic bell, full-length Mercator conformal 60° Isogrid)
   • DendriticSpiralCooling (3-stage 7→30→15 helical cooling + conformal exterior flutes)
   • SuperDracoFractalFlange (compact scalloped flange + 360° 3-gen binary diamond fractal tree)
   • DualFluidSolidBuilder (atomic Solid + CFD Fluid Core), ConformalToTeardropRunners,
@@ -46,35 +47,40 @@ PicoGK 2.4.0  (C++/OpenVDB native voxelization, Booleans, Marching Cubes & OpenG
 
 ## Visual Benchmarks & Generated Hardware
 
-### 1. Complete TPMS Library (Sheet-Based × Skeletal-Based) & 90° Orthogrids (`ShapeKernel.Samples`)
+### 1. Draco-Class Non-Regenerative Hybrid Rocket Chamber in SS 316L (`ShapeKernel.HybridRocketChamber`)
+Compact heat-sink hybrid rocket thrust chamber sized for **$\text{N}_2\text{O}$ @ `8.0 g/s` + Paraffin Wax** ($O/F = 7.0$, $P_c = 14.2\text{ bar}$, $F \approx 19.0\text{ N}$, $I_{\text{sp}} \approx 212\text{ s}$) built via `HybridHeatSinkChamber`: Ø `22.0 mm` bore (`56 mm` barrel for paraffin grain + pre/post-combustion), compact Draco-style $C^1$ rounded converging dome (`L = 15.0 mm`, `42.2° <= 45°`), shortened ~80% **Rao parabolic bell** (`L = 8.2 mm`, $\varepsilon = 5.79$, $\theta_n = 31.5^\circ \rightarrow \theta_e = 11.0^\circ$, zero sea-level flow separation), **Bartz heat-flux variable wall thickness** (`1.50 → 2.25 → 3.25 mm` throat heat-sink `→ 1.15 mm` exit via loop-free Minkowski outer envelope), **full-length Mercator conformal 60° Isogrid** (`9 × 10` rows wrapping seamlessly from fractal root to nozzle exit lip with 45° self-supporting hoop bevels), and **optimized 6-bolt scalloped SuperDraco fractal flange** (`6× M4`, BCD Ø `37.6 mm`, `AS568-020` face O-ring) — **`0.140 mm` voxel, `-87.3%` QEM (`RMS = 2.2 µm`, `Open/NM = 0/0`, `Shells = 1`, `141.0 g` SS 316L, `0.0000 mm³` grain clash)**.
+
+![Draco-Class Hybrid Rocket Thrust Chamber SS 316L](docs/images/HybridN2OParaffin_Chamber_SS316L.png)
+
+### 2. Complete TPMS Library (Sheet-Based × Skeletal-Based) & 90° Orthogrids (`ShapeKernel.Samples`)
 Exact analytic partial-derivative normalization ($d \approx f / \|\nabla f\|$) across **Gyroid**, **Schwarz-P**, **Diamond (Schwarz-D)**, **Split-P**, and **Lidinoid** in both **Sheet-Based** (uniform wall thickness separating two fluid domains) and **Skeletal-Based** (calibrated solid strut networks) topologies — paired with **90° Aerospace Orthogrids** (`CylindricalOrthogrid`, `PlanarOrthogrid`, and `ConformalOrthogridShell` with 45° self-supporting L-PBF hoop bevels). All 24 meshes verified `Open/NM = 0/0`.
 
 ![TPMS Library Sheet-Based vs Skeletal-Based](docs/images/ShapeKernel_TPMS_Sheet_vs_Skeletal.png)
 ![Aerospace 90° Orthogrids](docs/images/ShapeKernel_Orthogrids.png)
 ![12-Vase Collection — Orthogrids & Complete TPMS Sheet vs Skeletal](docs/images/ShapeKernel_Vase_Collection_12x.png)
 
-### 2. Micro Jet EDF Ø 30 mm for E88 Coreless Motor (`ShapeKernel.MicroJetEdf`)
+### 3. Micro Jet EDF Ø 30 mm for E88 Coreless Motor (`ShapeKernel.MicroJetEdf`)
 Compact Ø 30 mm Electric Ducted Fan built for E88 micro-drone motors (`E88-8520` default + `--716` preset for Ø 26 mm `E88-716`) implementing the **BEM + NACA $a = 0.8$ meanline** blade methodology from **[Guo & Zhou, *MDPI Aerospace* 2022, 9(5), 241](https://www.mdpi.com/2226-4310/9/5/241)**: exact 3D cylindrical stream-surface airfoil lofting (linear `13.5% → 8.0%` root-to-tip thickness taper, hyperbolic BEM pitch twist, 35% chord CG stacking, truncated conical spinner), 5 lofted NACA $a = 0.8$ deswirl stators, elliptical intake bellmouth, converging jet exhaust nozzle (`82%` FSA), central motor pod with rear wire tunnel, and conformal **60° Equilateral Aerospace Isogrid** outer shell — **`0.100 mm` voxel, `-92.0%` to `-93.1%` QEM (`RMS = 1.4–1.6 µm`, `Open/NM = 0/0`, `Shells = 1`, `10.98 g` PA12/Resin total, `0.0000 mm³` DFA clash, `0.40 mm` tip clearance)**.
 
 ![Micro Jet EDF E88 4-Panel Showcase](docs/images/MicroJetEdf_E88_Showcase.png)
 
-### 3. Hermetic Isogrid 60° 8g $\text{N}_2\text{O}$ Cartridge Opener (`ShapeKernel.N2OOpener`)
+### 4. Hermetic Isogrid 60° 8g $\text{N}_2\text{O}$ Cartridge Opener (`ShapeKernel.N2OOpener`)
 1:1 parametric reconstruction built entirely on `ShapeKernel` (`HermeticN2OOpener`, `HermeticORingGland`, `HelicalThreadOps`, `SymmetricTaperedCylindricalIsogrid`) with 1/4" twin-ferrule compression stub, `9×8` symmetric 60° equilateral Isogrid pressure vessel, integral hollow beveled lance, **triple-redundant Viton O-ring sealing** (`AS568-010` face + `AS568-011` radial neck + `AS568-017` hermetic cap below `M22×1.5` threads), and sculpted 3-lobed drive cap — **`0.120 mm` voxel, `-92.6%` QEM `Metrological` (`RMS = 1.8 µm`, `9.31 MB` STL / `2.27 MB` `.3MF`, `Open/NM = 0/0`, `5/5 DFA checks PASS`, `0.0000 mm³` clash, `11.398 mm³` positive lance breach)**.
 
 ![Hermetic N2O Opener Complete Assembly](docs/images/N2OOpener_Complete_Assembly.png)
 ![Hermetic N2O Opener DFA Exploded Assembly](docs/images/N2OOpener_DFA_Assembly.png)
 
-### 4. Dendritic Spiral Thrust Chamber & Mated Bipropellant Injector Head (`ShapeKernel.V2Showcase`)
+### 5. Dendritic Spiral Thrust Chamber & Mated Bipropellant Injector Head (`ShapeKernel.V2Showcase`)
 1:1 reconstruction of a 3-stage dendritic helical thrust chamber (`7 → 30 → 15` channels, aerodynamic teardrop rear collector, compact 5-ear pentagonal flange with 3-generation binary diamond fractal support) mated to a monolithic conformal-to-teardrop injector head — **`0.16 mm` voxel, `-89.9%` QEM (`11.04 MB` STL / `2.74 MB` `.3MF`, `RMS = 5.2 µm`, `Open/NM = 0/0`)**.
 
 ![Thrust Chamber & Injector 1:1 Comparison](docs/images/ShapeKernel_v2_ThrustChamber_1to1_Compare.png)
 
-### 5. Turbomachinery, NACA 2412 Isogrid Wing & Cylindrical Isogrid O-Ring Vessel (`ShapeKernel.V2Showcase`)
+### 6. Turbomachinery, NACA 2412 Isogrid Wing & Cylindrical Isogrid O-Ring Vessel (`ShapeKernel.V2Showcase`)
 Rutherford-class 360° C-Scroll spiral volute (+ positive CFD fluid core), swept `NACA 2412` wing with internal 60° triangular Isogrid & tubular spar, and symmetric 60° cylindrical Isogrid sleeve with dual ISO 3601 O-ring seal glands.
 
 ![Turbomachinery, NACA Wing & Cylindrical Isogrid](docs/images/ShapeKernel_v2_Turbo_Aero_Isogrid.png)
 
-### 6. High-Pressure Spherical $\text{N}_2\text{O}$ Tank in Al6061-T6 (`OrganicN2OSphereTank`) + Continuum FEA
+### 7. High-Pressure Spherical $\text{N}_2\text{O}$ Tank in Al6061-T6 (`OrganicN2OSphereTank`) + Continuum FEA
 `1.833 L` (`1.22 kg` liquid $\text{N}_2\text{O}$ @ 85% fill), MEOP `75 bar`, Hydrostatic Proof `112.5 bar` (zero yielding, `SF = 1.42`), plastic burst `~292 bar`, Frequency-4 Geodesic Spherical Isogrid, 45° support-free north polar ogive, 4-vane anti-vortex baffle, `3× 1/2" BSP` ports (`+Z` Solenoid Vent, `-Z` Engine Feed, `+X` QD Fill), and monolithic `6× M6` trabecular skirt (`21.20 MB` STL / `5.39 MB` `.3MF`, `Open/NM = 0/0`, `Shells = 1`, `0.0000 mm³` collision).
 
 ![Spherical N2O Tank Assembly](docs/images/N2OSphereTank_Complete_Assembly.png)
@@ -82,7 +88,7 @@ Rutherford-class 360° C-Scroll spiral volute (+ positive CFD fluid core), swept
 ![Axisymmetric Q4 Continuum FEA](docs/images/N2OSphereTank_FEA_Axisymmetric_Pressure.png)
 ![Full 3D H8 Continuum FEA](docs/images/N2OSphereTank_FEA_3D_Pressure_Launch.png)
 
-### 7. Zero-Boilerplate `Sh.Run(...)` Samples & Adaptive QEM Optimization (`StlQemOptimizer` & `PicoGK.Aero`)
+### 8. Zero-Boilerplate `Sh.Run(...)` Samples & Adaptive QEM Optimization (`StlQemOptimizer` & `PicoGK.Aero`)
 Reduces OpenVDB STLs by **80%–96%** (and **95%–98%** in `.3MF`) with **< 10 µm RMS surface error** and mathematically guaranteed 2-manifold topology (`Open/NM = 0/0`, `Shells` preserved).
 
 ![Gyroid Vase & ShapeKernel Samples](docs/images/ShapeKernel_Samples_GyroidVase.png)
@@ -103,6 +109,10 @@ dotnet build ShapeKernel-Aero.sln -c Release
 
 ### Run Any Included Project
 ```powershell
+# 0. Draco-Class Non-Regenerative SS 316L Hybrid Rocket Chamber (N2O 8 g/s + Paraffin)
+dotnet run --project ShapeKernel.HybridRocketChamber -c Release -- 0.140 --exit
+python ShapeKernel.HybridRocketChamber/render_hybrid_chamber.py
+
 # 1. Full 12-Vase Gallery (Orthogrids + Gyroid, Schwarz-P, Diamond, Split-P, Lidinoid Sheet & Skeletal)
 dotnet run --project ShapeKernel.Samples -c Release -- 0.30 --vase-gallery --exit
 python ShapeKernel.Samples/render_vase_gallery.py
