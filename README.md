@@ -1,45 +1,41 @@
-# ShapeKernel-Aero (`PicoGK.Aero` + `ShapeKernel v2.0`)
+# ShapeKernel-Aero (`PicoGK.Aero` + `ShapeKernel v2.1` — Noyron-Class CEM)
 
-Industrial Computational Geometry & Aerospace Propulsion Kernel in **C# / .NET** built on top of **[PicoGK 2.4.0](https://github.com/leap71/PicoGK)** (OpenVDB), engineered for **L-PBF Metal 3D Printing**, watertight 2-manifold meshes (`Open/NM = 0/0`), adaptive **Garland-Heckbert QEM** mesh optimization (`-80%` to `-96%` STL size at `< 10 µm` RMS error), native **`.3MF`** export, automated **DFA clash audits**, and continuum **FEA** pressure verification.
+Industrial Computational Engineering Model (CEM) & Aerospace Propulsion Kernel in **C# / .NET** built on top of **[PicoGK 2.4.0](https://github.com/leap71/PicoGK)** (OpenVDB), engineered for **Physics-IN $\rightarrow$ Hardware-OUT synthesis**, **L-PBF/SLM Metal 3D Printing**, automated **DfAM Overhang & Min-Wall Physics Gating**, typed **`MatingInterface`** multi-part assemblies, watertight 2-manifold meshes (`Open/NM = 0/0`), adaptive **Garland-Heckbert QEM** (`-80%` to `-96%` STL size at `< 10 µm` RMS), native **`.3MF`** export, automated **$N \times N$ DFA clash audits**, and continuum **FEA**.
 
 ---
 
-## Architecture (3-Layer Stack)
+## Architecture (3-Layer Modular Stack — `ShapeKernel v2.1`)
 
 ```text
-Your Application (ShapeKernel.WormGearDrive, ShapeKernel.HybridRocketChamber, ShapeKernel.MicroJetEdf, ShapeKernel.N2OOpener, OrganicN2OSphereTank, ShapeKernel.V2Showcase, ShapeKernel.Samples, ...)
+Your Application (ShapeKernel.V21NoyronDemo, ShapeKernel.WormGearDrive, ShapeKernel.HybridRocketChamber, ShapeKernel.MicroJetEdf, ...)
        │  Single reference: <ProjectReference Include="..\ShapeKernel\ShapeKernel.csproj" />
        ▼
-ShapeKernel v2.0  (Parametric Engineering Geometry & Exact ||∇d||=1 SDF Modules)
-  • Frames (LocalFrame + twist-free Bishop Frames), ControlPointSpline, TangentialSpline
-  • LineModulation & SurfaceModulation (Rao-bell profiles, helical flutes)
-  • BaseCylinder, BasePipe, BasePipeSegment, BaseBox, BaseTorus, BaseOgiveSphere, BaseLattice
-  • Aerospace Orthogrids: CylindricalOrthogrid, PlanarOrthogrid & ConformalOrthogridShell (90° + 45° DfAM bevels)
-  • Full Analytic-Gradient TPMS Engine (||∇f|| Taubin SDF normalization):
-      Gyroid · Schwarz-P (Schwarz) · Diamond (Schwarz-D) · Split-P · Lidinoid
-      Topologies: TPMS Sheet-Based (uniform wall) & TPMS Skeletal-Based (calibrated relative density)
-      Mapping: 3D Cartesian, Cylindrical Polar, anisotropic cells & functional grading
-  • Turbomachinery & Propulsion EDF: NacaAirfoilA08, BaseEdfRotor & BaseEdfStator (standalone BEM hyperbolic-twist
-      3D cylindrical NACA a=0.8 lofted rotor/stators for ANY EDF diameter per Guo & Zhou 2022) + MicroJetEdf (conformal 60° Isogrid duct)
-  • Hermetic Pressure Components: HermeticORingGland (AS568/ISO 3601), HelicalThreadOps (ISO Metric),
-      SymmetricTaperedCylindricalIsogrid & HermeticN2OOpener (triple-seal 8g N2O cartridge piercer)
-  • Industrial Power Transmission (DIN 3975 / ISO 10828): WormGearDriveSpec, BaseWormShaft (Type ZA helical worm),
-      BaseWormWheel (kinematic hobbing envelope + concave toroidal throat), BaseWormOutputShaft & BaseWormSupportFrame
-  • MeridianSdfGrid2D (parallel 15–35 µm Euclidean 2D SDF), RocketChamberMeridian & HybridHeatSinkChamber
-      (non-regenerative variable Bartz thermal wall, Draco-class C¹ convergent + Rao parabolic bell, full-length Mercator conformal 60° Isogrid)
-  • DendriticSpiralCooling (3-stage 7→30→15 helical cooling + conformal exterior flutes)
-  • SuperDracoFractalFlange (compact scalloped flange + 360° 3-gen binary diamond fractal tree)
-  • DualFluidSolidBuilder (atomic Solid + CFD Fluid Core), ConformalToTeardropRunners,
-      ImpingingNozzleArray (hyperbolic bellmouths), SpiralVoluteScroll, NacaIsogridWing, BaseSphericalIsogrid, BaseBspPort
-  • Zero-boilerplate launcher: Sh.Run(args, voxelMM, outDir => { ... })
+ShapeKernel v2.1  (Modular Noyron-Class Computational Engineering Model)
+  ├── Core/
+  │     • FieldGraph (SdfField fluent operator algebra: |, &, -, ~, RoundUnion, SmoothUnion, PolarRepeatX/Z, Shell, AutoPhaseShift)
+  │     • DfamPhysicsAuditor (automated L-PBF overhang >45° % audit, inward SDF min-wall probing, trapped-powder Shells==1 check)
+  │     • AssemblyEngine (typed MatingInterface contracts, EngineeringAssembly N×N Boolean DFA matrix & unified Certification Report)
+  │     • Frames, Splines, Modulations, BaseShapes, SdfOperators, MeridianSdfGrid2D, DualFluidSolidBuilder, Sh.Run/Sh.ExportPart
+  ├── Lattices/
+  │     • Full Analytic-Gradient TPMS Engine (Gyroid, Schwarz-P, Diamond, Split-P, Lidinoid — Sheet-Based & Skeletal-Based)
+  │     • 90° Aerospace Orthogrids (Cylindrical, Planar, Conformal) & Spherical Isogrid, BaseFlange, BaseBspPort, BaseCoolingJacket
+  ├── Propulsion/
+  │     • PropulsionPhysics (RocketPropulsionSolver: Mission Thrust/Pc/Burn/Alloy -> Throat, Summerfield Rao Bell & Bartz Wall Sizing!)
+  │     • HybridHeatSinkChamber (Draco C¹ convergent, Rao bell, Bartz Minkowski variable wall, full-length Mercator 60° Isogrid)
+  │     • DendriticSpiralCooling (3-stage 7→30→15 helical cooling) & SuperDracoFractalFlange (3-gen binary diamond fractal tree)
+  ├── Turbomachinery/
+  │     • NacaAirfoilA08, BaseEdfRotor & BaseEdfStator (BEM + NACA a=0.8 cylindrical lofting per Guo & Zhou 2022) + MicroJetEdf
+  │     • SpiralVoluteScroll (360° centrifugal pump volute) & NacaIsogridWing (swept wing + internal 60° Isogrid)
+  └── Mechanics/
+        • WormGearDrive (DIN 3975 / ISO 10828 Type ZA helical worm, kinematic-hobbed throated bronze wheel, output shaft & pedestals)
+        • HermeticPressureComponents (HermeticORingGland, HelicalThreadOps, SymmetricTaperedCylindricalIsogrid, HermeticN2OOpener)
        │
        ▼
 PicoGK.Aero  (Customized Aerospace Extension directly inside namespace PicoGK)
   • In-memory Adaptive Garland-Heckbert QEM Decimation with Strict 2-Manifold Link Condition
   • Native compressed indexed .3MF export & sub-voxel OpenVDB speck sanitizer
-  • AeroGlassRenderer — C# Per-Pixel Phong + 14-Layer K-Buffer Optical Glass Studio Renderer (LEAP 71 style, 0% STL mesh lines!)
-  • Automated MeshAuditReport (Open/NM edges, Connected Shells, Euler χ, RMS µm, alloy mass)
-  • 1-line Boolean clash audit (vA.fClashVolumeMM3(vB)) & ISO 228-1 BSP / L-PBF alloy presets
+  • AeroGlassRenderer — C# Per-Pixel Phong + 14-Layer K-Buffer Optical/Frosted Glass & Opaque Studio Renderer (0% STL mesh lines!)
+  • Automated MeshAuditReport (Open/NM edges, Connected Shells, Euler χ, RMS µm, alloy mass) & 1-line Boolean clash audit
        │
        ▼
 PicoGK 2.4.0  (C++/OpenVDB native voxelization, Booleans, Marching Cubes & OpenGL Viewer)
@@ -49,7 +45,12 @@ PicoGK 2.4.0  (C++/OpenVDB native voxelization, Booleans, Marching Cubes & OpenG
 
 ## Visual Benchmarks & Generated Hardware
 
-### 1. Parametric Industrial Worm & Single-Enveloping Worm-Gear Drive — DIN 3975 / ISO 10828 (`ShapeKernel.WormGearDrive`)
+### 1. ShapeKernel v2.1 Noyron-Class Pipeline — 35 N @ 20 bar Physics-Synthesized Hybrid Thruster + Auto-Mated Injector (`ShapeKernel.V21NoyronDemo`)
+End-to-end demonstration of `RocketPropulsionSolver` (mission thrust `35 N`, `Pc = 20 bar`, `2.5 s` burn, `SS 316L` $\rightarrow$ auto-sized throat Ø `4.09 mm`, Summerfield-safe Rao bell $\varepsilon = 4.90$, Bartz peak `7.93 MW/m²`, `0.80 → 2.80 mm` variable heat-sink wall), typed **`MatingInterface`** 1:1 coupling to a monolithic 6-bolt $\text{N}_2\text{O}$ teardrop injector head built via fluent **`SdfField`** operator algebra, certified by **`DfamPhysicsAuditor`** and **`EngineeringAssembly`** — **`0.140 mm` voxel, `Open/NM = 0/0`, `Shells = 1` on all 5 volumes, `3/3 DFA PASS: 0.0000 mm³` clash, `152.3 g` total SS 316L hardware (`88.0 g` chamber + `64.2 g` injector)**.
+
+![ShapeKernel v2.1 Noyron Physics-to-Hardware Thruster System](docs/images/ShapeKernel_v21_Noyron_Thruster_System.png)
+
+### 2. Parametric Industrial Worm & Single-Enveloping Worm-Gear Drive — DIN 3975 / ISO 10828 (`ShapeKernel.WormGearDrive`)
 Fully parametric mechanical gear drive built via `WormGearDriveSpec` (`m_x`, `z_1`, `z_2`, `q`, `alpha_n`, RH/LH hand, backlash, keyways, bearing seats & pedestal dimensions): **DIN 3975 Type ZA cylindrical worm** (`m = 3.0 mm`, `z₁ = 1`, `z₂ = 24`, `24:1` self-locking ratio, $\gamma = 6.34^\circ$, `C = 49.50 mm`), **exact kinematically hobbed single-enveloping throated bronze worm wheel** (concave toroidal throat + 6 web lightening holes + DIN 6885 keyway), **keyed output shaft**, and **ribbed industrial baseplate with 2× wheel pillow-blocks & 2× arched worm bearing towers** — **`0.220 mm` voxel, `-90.9%` to `-96.0%` QEM (`RMS = 0.2–1.9 µm`, `Open/NM = 0/0`, `Shells = 1` on all 4 parts, `6/6 DFA PASS: 0.0000 mm³` clash at both `0°` and `180°` kinematic rotation!)**.
 
 ![Parametric Industrial Worm Gear Drive Showcase](docs/images/WormGearDrive_Assembly_Showcase.png)
@@ -117,6 +118,10 @@ dotnet build ShapeKernel-Aero.sln -c Release
 
 ### Run Any Included Project
 ```powershell
+# 0. ShapeKernel v2.1 Noyron Demo (Physics-IN -> 35N @ 20 bar Thruster + Auto-Mated Injector + DfAM & DFA!)
+dotnet run --project ShapeKernel.V21NoyronDemo -c Release -- 0.140 --exit
+python ShapeKernel.V21NoyronDemo/render_v21_noyron.py
+
 # 0A. Parametric Industrial Worm & Single-Enveloping Worm-Gear Drive (DIN 3975, all CLI params editable!)
 dotnet run --project ShapeKernel.WormGearDrive -c Release -- 0.220 --m 3.0 --z1 1 --z2 24 --q 9.0 --exit
 python ShapeKernel.WormGearDrive/render_worm_drive.py
