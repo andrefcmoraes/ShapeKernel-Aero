@@ -54,6 +54,8 @@ def make_part(
     tint_strength: float = 1.10,
     specular_k: float = 0.58,
     shininess: float = 76.0,
+    frost_strength: float = 0.0,
+    is_opaque: bool = False,
     keep_back: bool = True,
     translate=(0.0, 0.0, 0.0),
     clip_axis: int = -1,
@@ -71,6 +73,8 @@ def make_part(
         "TintStrength": float(tint_strength),
         "SpecularK": float(specular_k),
         "Shininess": float(shininess),
+        "FrostStrength": float(frost_strength),
+        "IsOpaque": bool(is_opaque),
         "KeepBackFaces": bool(keep_back),
         "Translate": [float(translate[0]), float(translate[1]), float(translate[2])],
         "ClipAxis": int(clip_axis),
@@ -95,6 +99,8 @@ def render_glass_panel(
     title: str = "",
     subtitle: str = "",
     ssaa: int = 2,
+    bg_top_rgb=LEAP71_BG_TOP,
+    bg_bot_rgb=LEAP71_BG_BOT,
 ):
     """Renders a zero-mesh-line Phong-smooth K-buffer glass panel synced pixel-for-pixel to the global page gradient."""
     pos = ax.get_position()
@@ -110,8 +116,8 @@ def render_glass_panel(
         "HorizontalZ": bool(horizontal_z),
         "SwapXZ": bool(swap_xz),
         "PaddingScale": float(padding_scale),
-        "BgTopRgb": list(LEAP71_BG_TOP),
-        "BgBotRgb": list(LEAP71_BG_BOT),
+        "BgTopRgb": list(bg_top_rgb),
+        "BgBotRgb": list(bg_bot_rgb),
         "BgX0": float(2.0 * pos.x0 - 1.0),
         "BgX1": float(2.0 * pos.x1 - 1.0),
         "BgY0": float(1.0 - pos.y1),

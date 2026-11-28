@@ -48,9 +48,10 @@ PicoGK 2.4.0  (C++/OpenVDB native voxelization, Booleans, Marching Cubes & OpenG
 ## Visual Benchmarks & Generated Hardware
 
 ### 1. Draco-Class Non-Regenerative Hybrid Rocket Chamber in SS 316L (`ShapeKernel.HybridRocketChamber`)
-Compact heat-sink hybrid rocket thrust chamber sized for **$\text{N}_2\text{O}$ @ `8.0 g/s` + Paraffin Wax** ($O/F = 7.0$, $P_c = 14.2\text{ bar}$, $F \approx 19.0\text{ N}$, $I_{\text{sp}} \approx 212\text{ s}$) built via `HybridHeatSinkChamber`: Ø `22.0 mm` bore (`56 mm` barrel for paraffin grain + pre/post-combustion), compact Draco-style $C^1$ rounded converging dome (`L = 15.0 mm`, `42.2° <= 45°`), shortened ~80% **Rao parabolic bell** (`L = 8.2 mm`, $\varepsilon = 5.79$, $\theta_n = 31.5^\circ \rightarrow \theta_e = 11.0^\circ$, zero sea-level flow separation), **Bartz heat-flux variable wall thickness** (`1.50 → 2.25 → 3.25 mm` throat heat-sink `→ 1.15 mm` exit via loop-free Minkowski outer envelope), **full-length Mercator conformal 60° Isogrid** (`9 × 10` rows wrapping seamlessly from fractal root to nozzle exit lip with 45° self-supporting hoop bevels), and **optimized 6-bolt scalloped SuperDraco fractal flange** (`6× M4`, BCD Ø `37.6 mm`, `AS568-020` face O-ring) — **`0.140 mm` voxel, `-87.3%` QEM (`RMS = 2.2 µm`, `Open/NM = 0/0`, `Shells = 1`, `141.0 g` SS 316L, `0.0000 mm³` grain clash)**.
+Compact SLM-optimized heat-sink hybrid rocket thrust chamber sized for **$\text{N}_2\text{O}$ @ `8.0 g/s` + Paraffin Wax** ($O/F = 7.0$, $P_c = 14.2\text{ bar}$, $F \approx 19.0\text{ N}$, $I_{\text{sp}} \approx 212\text{ s}$) built via `HybridHeatSinkChamber`: Ø `22.0 mm` bore (`56 mm` barrel for paraffin grain + pre/post-combustion), compact Draco-style $C^1$ rounded converging dome (`L = 15.0 mm`, `42.2° <= 45°`), shortened ~80% **Rao parabolic bell** (`L = 8.2 mm`, $\varepsilon = 5.79$, $\theta_n = 31.5^\circ \rightarrow \theta_e = 11.0^\circ$, zero sea-level flow separation), **Bartz heat-flux variable wall thickness** (`0.80 → 1.45 → 2.40 mm` throat heat-sink `→ 0.80 mm` exit via loop-free Minkowski outer envelope), **full-length low-profile Mercator conformal 60° Isogrid** (`9 × 11` rows, `1.10 → 0.65 mm` rib height wrapping seamlessly from fractal root to nozzle exit lip with 45° self-supporting hoop bevels), and **optimized 6-bolt scalloped SuperDraco fractal flange** (`6× M4`, BCD Ø `35.6 mm`, `4.0 mm` thick, `AS568-020` face O-ring) — **`0.120 mm` voxel, `-88.7%` QEM (`RMS = 2.1 µm`, `Open/NM = 0/0`, `Shells = 1`, `82.6 g` SS 316L, `0.0000 mm³` grain clash, `SF = 22.2× @ 20°C / 7.4× @ 700°C`)**.
 
 ![Draco-Class Hybrid Rocket Thrust Chamber SS 316L](docs/images/HybridN2OParaffin_Chamber_SS316L.png)
+![Emerald Frosted Glass Cutaway with Opaque Paraffin Core](docs/images/HybridN2OParaffin_EmeraldFrosted_Cutaway.png)
 
 ### 2. Complete TPMS Library (Sheet-Based × Skeletal-Based) & 90° Orthogrids (`ShapeKernel.Samples`)
 Exact analytic partial-derivative normalization ($d \approx f / \|\nabla f\|$) across **Gyroid**, **Schwarz-P**, **Diamond (Schwarz-D)**, **Split-P**, and **Lidinoid** in both **Sheet-Based** (uniform wall thickness separating two fluid domains) and **Skeletal-Based** (calibrated solid strut networks) topologies — paired with **90° Aerospace Orthogrids** (`CylindricalOrthogrid`, `PlanarOrthogrid`, and `ConformalOrthogridShell` with 45° self-supporting L-PBF hoop bevels). All 24 meshes verified `Open/NM = 0/0`.
@@ -109,9 +110,10 @@ dotnet build ShapeKernel-Aero.sln -c Release
 
 ### Run Any Included Project
 ```powershell
-# 0. Draco-Class Non-Regenerative SS 316L Hybrid Rocket Chamber (N2O 8 g/s + Paraffin)
-dotnet run --project ShapeKernel.HybridRocketChamber -c Release -- 0.140 --exit
+# 0. Draco-Class Non-Regenerative SS 316L Hybrid Rocket Chamber (N2O 8 g/s + Paraffin, 0.80 mm SLM)
+dotnet run --project ShapeKernel.HybridRocketChamber -c Release -- 0.120 --exit
 python ShapeKernel.HybridRocketChamber/render_hybrid_chamber.py
+python ShapeKernel.HybridRocketChamber/render_emerald_cutaway.py
 
 # 1. Full 12-Vase Gallery (Orthogrids + Gyroid, Schwarz-P, Diamond, Split-P, Lidinoid Sheet & Skeletal)
 dotnet run --project ShapeKernel.Samples -c Release -- 0.30 --vase-gallery --exit

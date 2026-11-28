@@ -31,6 +31,8 @@ namespace PicoGK
         public float TintStrength { get; set; } = 1.15f;  // Beer-Lambert optical glass color absorption
         public float SpecularK { get; set; } = 0.55f;     // Glossy studio softbox reflection
         public float Shininess { get; set; } = 72.0f;
+        public float FrostStrength { get; set; } = 0.0f;  // 0 = crystal glass, 0.5..1.0 = sandblasted frosted glass texture!
+        public bool IsOpaque { get; set; } = false;       // true = 100% solid opaque material (blocks all background/behind layers!)
         public bool KeepBackFaces { get; set; } = true;
         public float[] Translate { get; set; } = new[] { 0f, 0f, 0f };
         public int ClipAxis { get; set; } = -1;           // -1 = none, 0=X, 1=Y, 2=Z
@@ -298,6 +300,8 @@ namespace PicoGK
                     float cr = part.ColorRgb[0], cg = part.ColorRgb[1], cb = part.ColorRgb[2];
                     float aCore = part.AlphaCore, aRim = part.AlphaRim;
                     float tintStr = part.TintStrength, specK = part.SpecularK, shine = part.Shininess;
+                    float frost = Math.Clamp(part.FrostStrength, 0.0f, 1.0f);
+                    bool isOpaque = part.IsOpaque;
 
                     for (int py = pyMin; py <= pyMax; py++)
                     {
@@ -336,36 +340,72 @@ namespace PicoGK
                             Vector3 n = w0 * tri.N0 + w1 * tri.N1 + w2 * tri.N2;
                             float nLenSq = n.LengthSquared();
                             if (nLenSq > 1e-10f) n /= MathF.Sqrt(nLenSq); else n = Vector3.UnitZ;
+                            if (isOpaque && tri.IsBackFace) n = -n;
+
+                            // Micro-crystalline sandblasted frosted-glass surface texture!
+                            float frostGrain = 0.0f;
+                            if (frost > 1e-3f)
+                            {
+                                uint h1 = (uint)(px * 374761393 + py * 668265263 + tri.PartIdx * 2147483647);
+                                h1 = (h1 ^ (h1 >> 13)) * 1274126177u;
+                                float jx = ((h1 & 0xFFFFu) / 32768.0f) - 1.0f;
+                                float jy = (((h1 >> 16) & 0xFFFFu) / 32768.0f) - 1.0f;
+                                uint h2 = (h1 ^ (h1 >> 15)) * 2246822519u;
+                                frostGrain = ((h2 & 0xFFFFu) / 65535.0f) - 0.5f;
+
+                                float nPerturb = 0.22f * frost;
+                                n = Vector3.Normalize(new Vector3(n.X + jx * nPerturb, n.Y + jy * nPerturb, n.Z));
+                            }
 
                             float ndotv = Math.Clamp(MathF.Abs(n.Z), 0.0f, 1.0f);
                             // Schlick-style Fresnel curve: crystal-clear center, luminous defined glass rim!
-                            float fresnel = MathF.Pow(1.0f - ndotv, 2.05f);
+                            float fresnel = MathF.Pow(1.0f - ndotv, frost > 0.01f ? 1.65f : 2.05f);
 
                             float nd1 = Math.Clamp(Vector3.Dot(n, L1), 0.0f, 1.0f);
                             float nd2 = Math.Clamp(Vector3.Dot(n, L2), 0.0f, 1.0f);
                             float nd3 = Math.Clamp(Vector3.Dot(n, L3), 0.0f, 1.0f);
 
-                            float specSharp = MathF.Pow(Math.Clamp(Vector3.Dot(n, H1), 0.0f, 1.0f), shine) * specK;
-                            float specSoft  = MathF.Pow(Math.Clamp(Vector3.Dot(n, H2), 0.0f, 1.0f), 22.0f) * (specK * 0.28f);
-                            float specTotal = tri.IsBackFace ? (specSharp * 0.18f) : (specSharp + specSoft);
+                            float effShine = frost > 0.01f ? MathF.Max(10.0f, shine * (1.0f - 0.72f * frost)) : shine;
+                            float specSharp = MathF.Pow(Math.Clamp(Vector3.Dot(n, H1), 0.0f, 1.0f), effShine) * specK;
+                            float specSoft  = MathF.Pow(Math.Clamp(Vector3.Dot(n, H2), 0.0f, 1.0f), frost > 0.01f ? 10.0f : 22.0f) * (specK * (0.28f + 0.34f * frost));
+                            float specTotal = tri.IsBackFace ? (specSharp * 0.16f) : (specSharp + specSoft);
 
-                            // Rich optical glass shading: deeper jewel tint along Fresnel grazing rim
-                            float edgeDark = 1.0f - 0.36f * fresnel;
-                            float shade = 0.42f + 0.48f * nd1 + 0.22f * nd2 + 0.10f * nd3;
-                            float sr = Math.Clamp(cr * edgeDark * shade, 0.0f, 1.0f);
-                            float sg = Math.Clamp(cg * edgeDark * shade, 0.0f, 1.0f);
-                            float sb = Math.Clamp(cb * edgeDark * shade, 0.0f, 1.0f);
+                            // Rich optical glass / satin frosted / 100% solid opaque shading
+                            float sr, sg, sb, surfAlpha, tintVal;
+                            if (isOpaque)
+                            {
+                                // 100% solid opaque satin material (blocks all background/rear layers completely!)
+                                float shade = 0.44f + 0.50f * nd1 + 0.22f * nd2 + 0.12f * nd3 + 0.04f * frost * frostGrain;
+                                sr = Math.Clamp(cr * shade, 0.0f, 1.0f);
+                                sg = Math.Clamp(cg * shade, 0.0f, 1.0f);
+                                sb = Math.Clamp(cb * shade, 0.0f, 1.0f);
+                                surfAlpha = 1.0f;
+                                tintVal = 0.0f;
+                                specTotal *= 0.45f;
+                            }
+                            else
+                            {
+                                float edgeDark = 1.0f - (0.36f - 0.14f * frost) * fresnel;
+                                float shade = (0.42f + 0.16f * frost) + 0.48f * nd1 + 0.24f * nd2 + 0.12f * nd3;
+                                // Milky satin internal light scatter + subtle sandblasted frosted-glass micro-sparkle
+                                float milk = frost * (0.28f + 0.10f * nd1 + 0.09f * frostGrain);
+                                sr = Math.Clamp(cr * edgeDark * shade * (1.0f - milk) + (0.86f + 0.14f * cr) * milk, 0.0f, 1.0f);
+                                sg = Math.Clamp(cg * edgeDark * shade * (1.0f - milk) + (0.95f + 0.05f * cg) * milk, 0.0f, 1.0f);
+                                sb = Math.Clamp(cb * edgeDark * shade * (1.0f - milk) + (0.90f + 0.10f * cb) * milk, 0.0f, 1.0f);
 
-                            float alpha = Math.Clamp(aCore + (aRim - aCore) * fresnel, 0.03f, 0.96f);
-                            if (tri.IsBackFace) alpha *= 0.68f;
+                                float alpha = Math.Clamp(aCore + (aRim - aCore) * fresnel + 0.05f * frost * frostGrain, 0.03f, 0.96f);
+                                if (tri.IsBackFace) alpha *= (0.68f - 0.08f * frost);
+                                surfAlpha = alpha * (0.62f + 0.16f * frost);
+                                tintVal = Math.Clamp(alpha * tintStr, 0.0f, 0.85f);
+                            }
 
                             var frag = new Frag
                             {
                                 Z = z,
                                 R = sr, G = sg, B = sb,
-                                SurfAlpha = alpha * 0.62f,
+                                SurfAlpha = surfAlpha,
                                 GlassR = cr, GlassG = cg, GlassB = cb,
-                                Tint = Math.Clamp(alpha * tintStr, 0.0f, 0.85f),
+                                Tint = tintVal,
                                 Spec = specTotal,
                                 PartIdx = tri.PartIdx
                             };

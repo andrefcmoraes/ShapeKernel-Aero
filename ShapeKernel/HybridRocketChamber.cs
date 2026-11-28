@@ -44,30 +44,30 @@ namespace ShapeKernel
         public float RaoThetaExitDeg     { get; init; } = 11.0f;    // Compact Draco-class Rao exit lip angle at E
         public float ThroatDownArcRatio  { get; init; } = 0.382f;   // Standard Rao R_d = 0.382 * R_t
 
-        // --- Variable Thermal Wall Thickness (Bartz Heat-Sink Profile in SS 316L) ---
-        public float WallBarrelMM        { get; init; } = 1.50f;    // Hermetic cylinder liner under 60° external isogrid
-        public float WallPostCombMM      { get; init; } = 2.25f;    // Unshielded post-combustion thermal ramp
-        public float WallThroatPeakMM    { get; init; } = 2.95f;    // Peak Bartz heat-sink mass at sonic throat
-        public float WallExitLipMM       { get; init; } = 1.15f;    // Sleek supersonic Rao bell exit lip
+        // --- Variable Thermal Wall Thickness (SLM SS 316L Heat-Sink Profile: 0.80 mm in low-flux zones!) ---
+        public float WallBarrelMM        { get; init; } = 0.80f;    // SLM-optimized hermetic cylinder liner under 60° external isogrid
+        public float WallPostCombMM      { get; init; } = 1.45f;    // Unshielded post-combustion thermal ramp
+        public float WallThroatPeakMM    { get; init; } = 2.15f;    // Peak Bartz heat-sink mass at sonic throat (~2.8× barrel wall!)
+        public float WallExitLipMM       { get; init; } = 0.80f;    // Sleek SLM supersonic Rao bell exit lip
 
-        // --- External Conformal 60° Equilateral Aerospace Isogrid (Full-Length: Flange Root -> Nozzle Exit Lip!) ---
-        public int   IsogridCircumBays   { get; init; } = 9;        // 9 bays (3-fold synced with 6-bolt flange; stays crisp & open even at Ø 10 mm throat!)
+        // --- External Conformal 60° Equilateral Aerospace Isogrid (Low-Profile SLM Full-Length: Flange Root -> Nozzle Exit!) ---
+        public int   IsogridCircumBays   { get; init; } = 9;        // 9 bays (3-fold synced with 6-bolt flange; stays crisp & open at Ø 8 mm throat!)
         public bool  IsogridToNozzleExit { get; init; } = true;     // Auto-fits exact integer equilateral rows all the way to XExit lip ring!
         public int   IsogridRows         { get; init; } = 11;       // Used only if IsogridToNozzleExit == false
-        public float IsogridRibHeightMM  { get; init; } = 1.85f;    // Radial rib height on barrel (scales proportionally down to >= 0.98 mm at throat/bell)
-        public float IsogridRibWidthMM   { get; init; } = 1.25f;    // Physical rib width on barrel (scales proportionally down to >= 0.74 mm at throat/bell)
-        public float IsogridDraftMM      { get; init; } = 0.12f;    // Subtle outward rib draft for crisp L-PBF edges
+        public float IsogridRibHeightMM  { get; init; } = 1.10f;    // Low-profile radial rib height on barrel (scales down to >= 0.65 mm at throat/bell)
+        public float IsogridRibWidthMM   { get; init; } = 0.90f;    // Crisp SLM rib width on barrel (scales down to >= 0.65 mm at throat/bell)
+        public float IsogridDraftMM      { get; init; } = 0.08f;    // Subtle outward rib draft for crisp SLM edges
         public bool  SelfSupportingHoops { get; init; } = true;     // 45° diamond bevel on -X underside of 0° hoop ribs!
 
-        // --- Optimized 6-Bolt Scalloped Fractal Flange + Face O-Ring Seal ---
+        // --- Optimized 6-Bolt Scalloped Fractal Flange + Face O-Ring Seal (Compact SLM Profile) ---
         public int   BoltCount           { get; init; } = 6;
-        public float FlangeThickMM       { get; init; } = 4.80f;
-        public float FlangeBcdRadiusMM   { get; init; } = 18.80f;   // Ø 37.6 mm BCD (clears M4 SHCS heads over Ø 28.7 mm isogrid)
+        public float FlangeThickMM       { get; init; } = 4.00f;    // 2.66 mm solid SS 316L behind 1.34 mm O-ring groove
+        public float FlangeBcdRadiusMM   { get; init; } = 17.80f;   // Ø 35.6 mm BCD (clears M4 SHCS heads over Ø 25.8 mm isogrid)
         public float BoltHoleDiaMM       { get; init; } = 4.40f;    // M4 clearance through-holes
-        public float FlangeEarRadiusMM   { get; init; } = 4.00f;    // 1.8 mm solid SS 316L radial ligament around M4 holes
-        public float FlangeScallopMM     { get; init; } = 2.20f;    // Lightweight scalloped perimeter between ears
-        public float FractalSpanMM       { get; init; } = 12.90f;   // 3-gen binary diamond fractal tree (<= 42° self-supporting)
-        public float ORingMeanRadiusMM   { get; init; } = 13.70f;   // Face seal O-ring (AS568-020 / Ø 1.78 mm Viton)
+        public float FlangeEarRadiusMM   { get; init; } = 3.80f;    // 1.6 mm solid SS 316L radial ligament around M4 holes
+        public float FlangeScallopMM     { get; init; } = 2.00f;    // Lightweight scalloped perimeter between ears
+        public float FractalSpanMM       { get; init; } = 12.30f;   // 3-gen binary diamond fractal tree (<= 42° self-supporting)
+        public float ORingMeanRadiusMM   { get; init; } = 13.50f;   // Face seal O-ring (AS568-020 / Ø 1.78 mm Viton)
         public float ORingCordDiaMM      { get; init; } = 1.78f;
 
         // --- Paraffin Reference Fuel Grain (for DFA clearance & cutaway inspection) ---
@@ -295,14 +295,14 @@ namespace ShapeKernel
             m_conformalU = new float[nTab];
             m_rIsoMid    = new float[nTab];
             float uAccum = 0.0f;
-            float xIsoTargetEnd = XExit - 0.85f; // Top stiffening ring sits flush at nozzle exit plane XExit!
+            float xIsoTargetEnd = XExit - 0.65f; // Top stiffening ring sits flush at nozzle exit plane XExit!
             float uAtExitTarget = 0.0f;
             bool capturedExitU = false;
 
             for (int i = 0; i < nTab; i++)
             {
-                float rScale = Math.Clamp(OuterSkinRadius[i] / MathF.Max(4.0f, RChamberOuterSkin), 0.45f, 1.05f);
-                float localRibH = MathF.Max(0.95f, spec.IsogridRibHeightMM * (0.28f + 0.72f * rScale));
+                float rScale = Math.Clamp(OuterSkinRadius[i] / MathF.Max(4.0f, RChamberOuterSkin), 0.36f, 1.05f);
+                float localRibH = MathF.Max(0.65f, spec.IsogridRibHeightMM * (0.34f + 0.66f * rScale));
                 m_rIsoMid[i] = OuterSkinRadius[i] + 0.5f * localRibH;
                 if (i > 0)
                 {
@@ -469,25 +469,25 @@ namespace ShapeKernel
             float dSkin = Meridian.OuterSkinSdf.Sample(x, r);
 
             // 2. Optimized 6-Bolt Scalloped SuperDraco 3-Gen Binary Diamond Fractal Flange (on clean smooth dSkin!)
-            // ribScale = 0.92 keeps every fractal diamond window open with ZERO trapped internal cavities (Shells = 1)!
-            float dSolid = Flange.ApplyToChamberSdf(x, r, th, dSkin, ribScale: 0.92f);
+            // ribScale = 0.82 keeps every fractal diamond window open with ZERO trapped internal cavities (Shells = 1)!
+            float dSolid = Flange.ApplyToChamberSdf(x, r, th, dSkin, ribScale: 0.82f);
 
             // 3. Conformal 60° Equilateral Aerospace Isogrid wrapped FULL-LENGTH: barrel -> Draco convergent -> throat -> Rao bell exit!
             Meridian.SampleConformal(x, out float uConf, out float rIsoMid);
             if (uConf > -3.0f * Meridian.ConformalRowDU && uConf < Meridian.ConformalUMax + 3.0f * Meridian.ConformalRowDU)
             {
-                // Proportionally adapt rib height, width & corner fillets with local radius (clamped >= L-PBF SS 316L minimums)
-                // so triangular pockets stay crisp & completely open even around the narrow Ø 10 mm throat waist!
+                // Proportionally adapt low-profile SLM rib height, width & corner fillets with local radius
+                // so triangular pockets stay crisp & completely open even around the narrow Ø 8 mm throat waist!
                 float rBarrelRef = Meridian.RChamberOuterSkin + 0.5f * Spec.IsogridRibHeightMM;
-                float rScale = Math.Clamp(rIsoMid / MathF.Max(4.0f, rBarrelRef), 0.44f, 1.05f);
-                float localRibH = MathF.Max(0.95f, Spec.IsogridRibHeightMM * (0.28f + 0.72f * rScale));
-                float localRibW = MathF.Max(0.74f, Spec.IsogridRibWidthMM  * (0.26f + 0.74f * rScale));
-                float localNodeFillet = MathF.Max(0.16f, 0.38f * rScale);
-                float localRootFillet = MathF.Max(0.24f, 0.46f * rScale);
+                float rScale = Math.Clamp(rIsoMid / MathF.Max(4.0f, rBarrelRef), 0.36f, 1.05f);
+                float localRibH = MathF.Max(0.65f, Spec.IsogridRibHeightMM * (0.34f + 0.66f * rScale));
+                float localRibW = MathF.Max(0.62f, Spec.IsogridRibWidthMM  * (0.45f + 0.55f * rScale));
+                float localNodeFillet = MathF.Max(0.12f, 0.28f * rScale);
+                float localRootFillet = MathF.Max(0.18f, 0.32f * rScale);
 
                 float hAboveSkin = Math.Clamp(dSkin, 0.0f, localRibH);
-                float draftTaper = (Spec.IsogridDraftMM * rScale / MathF.Max(0.4f, localRibH)) * hAboveSkin;
-                float hw = MathF.Max(0.24f, 0.5f * localRibW - draftTaper);
+                float draftTaper = (Spec.IsogridDraftMM * rScale / MathF.Max(0.35f, localRibH)) * hAboveSkin;
+                float hw = MathF.Max(0.22f, 0.5f * localRibW - draftTaper);
 
                 // Phase-align the 9-bay isogrid symmetrically with the 6-bolt flange (-pi/2)
                 float thAligned = th + 0.5f * MathF.PI;
@@ -520,7 +520,7 @@ namespace ShapeKernel
                 float dRib2D = SdfOps.SmoothMinC2(dHoop, SdfOps.SmoothMinC2(dDiag1, dDiag2, localNodeFillet), localNodeFillet);
 
                 // Solid framing end-rings cleanly bounding u = 0 (fractal root) and u = ConformalUMax (nozzle exit lip!)
-                float ringHalfW = hw + 0.35f * rScale + 0.12f;
+                float ringHalfW = hw + 0.24f * rScale + 0.10f;
                 float dEndRing0 = MathF.Abs(uConf * rIsoMid) - ringHalfW;
                 float dEndRing1 = MathF.Abs((uConf - Meridian.ConformalUMax) * rIsoMid) - ringHalfW;
                 if (Spec.SelfSupportingHoops)

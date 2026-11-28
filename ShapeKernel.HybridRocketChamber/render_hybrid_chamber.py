@@ -68,11 +68,11 @@ def plot_thermal_meridian(ax):
     ax.fill_between([8, 44], [3.5, 3.5], [10.0, 10.0], color="#f4a261", alpha=0.32, edgecolor="#d97706", lw=1.0, label="Grão Parafina (Ø7→20 mm)")
     ax.fill_between([8, 44], [-10.0, -10.0], [-3.5, -3.5], color="#f4a261", alpha=0.20, edgecolor="#d97706", lw=0.8)
 
-    # Full-length conformal isogrid radial envelope annotation (all the way to nozzle exit lip!)
-    mask_iso = (x >= 18.0) & (x <= x_exit)
-    r_scale_arr = np.clip(r_out[mask_iso] / max(4.0, r_out[0]), 0.45, 1.05)
-    rib_h_arr = np.maximum(0.95, 1.85 * (0.28 + 0.72 * r_scale_arr))
-    ax.plot(x[mask_iso], r_out[mask_iso] + rib_h_arr, color="#0ea5e9", lw=1.5, ls="--", label="Isogrid 60° Conforme Integral (até saída)")
+    # Full-length low-profile SLM conformal isogrid radial envelope annotation (all the way to nozzle exit lip!)
+    mask_iso = (x >= 16.6) & (x <= x_exit)
+    r_scale_arr = np.clip(r_out[mask_iso] / max(4.0, r_out[0]), 0.36, 1.05)
+    rib_h_arr = np.maximum(0.65, 1.10 * (0.34 + 0.66 * r_scale_arr))
+    ax.plot(x[mask_iso], r_out[mask_iso] + rib_h_arr, color="#0ea5e9", lw=1.5, ls="--", label="Isogrid 60° SLM (1,10→0,65 mm)")
 
     ax.axhline(0.0, color="#64748b", lw=0.8, ls=":")
     ax.axvline(x_throat, color="#dc2626", lw=0.9, ls="--", alpha=0.55)
@@ -94,14 +94,15 @@ def plot_thermal_meridian(ax):
     ax2.set_ylabel("Espessura t(x) [mm]  /  3·(q''/q''_t)", color="#0f766e", fontsize=8.8, fontweight="bold")
     ax2.tick_params(axis="y", colors="#0f766e", labelsize=8.3)
 
+    t_barrel = float(wall[int(len(wall) * 0.25)])
     # Annotate key thicknesses (auto-anchored from CSV, zero overlap!)
-    ax2.annotate(f"t = {t_throat:.2f} mm\n(Pico Bartz)", xy=(x_throat - 0.5, t_throat), xytext=(x_throat - 31.0, 3.45),
+    ax2.annotate(f"t = {t_throat:.2f} mm\n(Pico Bartz)", xy=(x_throat - 0.5, t_throat), xytext=(x_throat - 31.0, 3.20),
                  fontsize=7.9, fontweight="bold", color="#0f766e",
                  arrowprops=dict(arrowstyle="->", color="#0f766e", lw=1.1))
-    ax2.annotate("t = 1,50 mm\n(Barril)", xy=(24.0, 1.50), xytext=(9.0, 2.45),
+    ax2.annotate(f"t = {t_barrel:.2f} mm\n(Barril SLM)", xy=(24.0, t_barrel), xytext=(9.0, 2.05),
                  fontsize=7.8, fontweight="bold", color="#0f766e",
                  arrowprops=dict(arrowstyle="->", color="#0f766e", lw=1.0))
-    ax2.annotate(f"t = {t_exit:.2f} mm\n(Saída)", xy=(x_exit - 0.3, t_exit), xytext=(x_exit - 4.5, 2.35),
+    ax2.annotate(f"t = {t_exit:.2f} mm\n(Saída)", xy=(x_exit - 0.3, t_exit), xytext=(x_exit - 4.5, 2.15),
                  fontsize=7.7, fontweight="bold", color="#0f766e", ha="center",
                  arrowprops=dict(arrowstyle="->", color="#0f766e", lw=1.0))
 
@@ -116,8 +117,8 @@ def plot_thermal_meridian(ax):
     ax2.spines["top"].set_visible(False)
 
     ax.set_title(
-        "4. PERFIL MERIDIANO DRACO & ESPESSURA TÉRMICA VARIÁVEL (BARTZ)\n"
-        f"Barril 1,50 mm → Pós-Comb. 2,25 mm → Garganta {t_throat:.2f} mm → Saída Rao {t_exit:.2f} mm",
+        "4. PERFIL MERIDIANO DRACO SLM & ESPESSURA TÉRMICA VARIÁVEL\n"
+        f"Barril {t_barrel:.2f} mm → Pós-Comb. 1,45 mm → Garganta {t_throat:.2f} mm → Saída Rao {t_exit:.2f} mm",
         color="#152232", fontsize=10.1, fontweight="bold", pad=8, linespacing=1.30
     )
 
@@ -185,18 +186,22 @@ def main():
         ],
         width=920, azim_deg=28.0, elev_deg=-42.0, swap_xz=True, padding_scale=1.14,
         title="3. FLANGE OTIMIZADA 6× M4 + FRACTAL + O-RING",
-        subtitle="BCD Ø 37,6 mm · Suporte ≤ 42° · Canal AS568-020",
+        subtitle="BCD Ø 35,6 mm · Espessura 4,0 mm · Canal AS568-020",
     )
 
     # Panel 4: Quantitative 2D Meridian & Bartz Thermal Wall Chart
     plot_thermal_meridian(ax4)
 
     os.makedirs(os.path.dirname(SAVE_DOCS), exist_ok=True)
-    fig.savefig(SAVE_LOCAL, dpi=155)
-    fig.savefig(SAVE_DOCS, dpi=155)
+    for target in (SAVE_DOCS, SAVE_LOCAL):
+        try:
+            fig.savefig(target, dpi=155)
+            print(f"Saved: {target}")
+        except OSError:
+            alt = target.replace(".png", "_SLM.png")
+            fig.savefig(alt, dpi=155)
+            print(f"Locked ({target}), saved fallback: {alt}")
     plt.close(fig)
-    print(f"Saved: {SAVE_LOCAL}")
-    print(f"Saved: {SAVE_DOCS}")
 
 
 if __name__ == "__main__":

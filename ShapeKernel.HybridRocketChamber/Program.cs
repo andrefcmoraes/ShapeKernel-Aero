@@ -21,8 +21,8 @@ namespace ShapeKernel.HybridRocketChamber
     {
         private static void Main(string[] args)
         {
-            // Default 0.140 mm voxel gives razor-sharp 60° conformal isogrid ribs, M4 holes & O-ring gland
-            Sh.Run(args, fDefaultVoxelMM: 0.140f, RunGeneration);
+            // Default 0.120 mm voxel gives razor-sharp 0.80 mm SLM walls, low-profile 60° conformal isogrid & O-ring gland
+            Sh.Run(args, fDefaultVoxelMM: 0.120f, RunGeneration);
         }
 
         private static void RunGeneration(string outDir)
