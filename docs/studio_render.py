@@ -59,6 +59,8 @@ def make_part(
     clip_axis: int = -1,
     clip_val: float = 0.0,
     clip_keep_greater: bool = True,
+    clip_z_min: float = -1e9,
+    clip_z_max: float = 1e9,
     crease_deg: float = 42.0,
 ):
     return {
@@ -74,6 +76,8 @@ def make_part(
         "ClipAxis": int(clip_axis),
         "ClipVal": float(clip_val),
         "ClipKeepGreater": bool(clip_keep_greater),
+        "ClipZMin": float(clip_z_min),
+        "ClipZMax": float(clip_z_max),
         "CreaseAngleDeg": float(crease_deg),
     }
 
@@ -86,6 +90,7 @@ def render_glass_panel(
     azim_deg: float = -36.0,
     elev_deg: float = 22.0,
     horizontal_z: bool = False,
+    swap_xz: bool = False,
     padding_scale: float = 1.14,
     title: str = "",
     subtitle: str = "",
@@ -103,6 +108,7 @@ def render_glass_panel(
         "AzimDeg": float(azim_deg),
         "ElevDeg": float(elev_deg),
         "HorizontalZ": bool(horizontal_z),
+        "SwapXZ": bool(swap_xz),
         "PaddingScale": float(padding_scale),
         "BgTopRgb": list(LEAP71_BG_TOP),
         "BgBotRgb": list(LEAP71_BG_BOT),

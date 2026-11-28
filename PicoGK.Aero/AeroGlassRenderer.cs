@@ -36,6 +36,8 @@ namespace PicoGK
         public int ClipAxis { get; set; } = -1;           // -1 = none, 0=X, 1=Y, 2=Z
         public float ClipVal { get; set; } = 0.0f;
         public bool ClipKeepGreater { get; set; } = true;
+        public float ClipZMin { get; set; } = -1e9f;      // Optional lower Z slab clip
+        public float ClipZMax { get; set; } =  1e9f;      // Optional upper Z slab clip
         public float CreaseAngleDeg { get; set; } = 42.0f;
     }
 
@@ -47,6 +49,7 @@ namespace PicoGK
         public float AzimDeg { get; set; } = -36.0f;
         public float ElevDeg { get; set; } = 22.0f;
         public bool HorizontalZ { get; set; } = false;
+        public bool SwapXZ { get; set; } = false;         // Maps X-axis rocket chamber upright along +Z!
         public float PaddingScale { get; set; } = 1.14f;
         // Signature LEAP 71 bright silver-pearl studio cyclorama gradient + global page UV window for seamless panels!
         public float[] BgTopRgb { get; set; } = new[] { 0.968f, 0.974f, 0.984f };
@@ -111,7 +114,7 @@ namespace PicoGK
             int H = outH * ssaa;
 
             // Build camera rotation matrix (right, up, view)
-            BuildCameraMatrix(scene.AzimDeg, scene.ElevDeg, scene.HorizontalZ,
+            BuildCameraMatrix(scene.AzimDeg, scene.ElevDeg, scene.HorizontalZ, scene.SwapXZ,
                 out Vector3 camR, out Vector3 camU, out Vector3 camV);
 
             // 1. Load, clip, compute smooth crease-preserving vertex normals & transform all parts
@@ -127,6 +130,10 @@ namespace PicoGK
                 var rawTris = LoadBinaryStl(part.StlPath, part.Translate);
                 if (part.ClipAxis >= 0 && part.ClipAxis <= 2)
                     rawTris = ClipTrianglesPlane(rawTris, part.ClipAxis, part.ClipVal, part.ClipKeepGreater);
+                if (part.ClipZMin > -1e8f)
+                    rawTris = ClipTrianglesPlane(rawTris, 2, part.ClipZMin, true);
+                if (part.ClipZMax <  1e8f)
+                    rawTris = ClipTrianglesPlane(rawTris, 2, part.ClipZMax, false);
                 if (rawTris.Count == 0) continue;
 
                 // Compute smooth area-weighted vertex normals with crease angle preservation!
@@ -477,7 +484,7 @@ namespace PicoGK
         private static Vector3 TransformPt(in Vector3 p, in Vector3 r, in Vector3 u, in Vector3 v)
             => new Vector3(Vector3.Dot(p, r), Vector3.Dot(p, u), Vector3.Dot(p, v));
 
-        private static void BuildCameraMatrix(float azimDeg, float elevDeg, bool horizontalZ,
+        private static void BuildCameraMatrix(float azimDeg, float elevDeg, bool horizontalZ, bool swapXZ,
             out Vector3 rowR, out Vector3 rowU, out Vector3 rowV)
         {
             float az = azimDeg * (MathF.PI / 180.0f);
@@ -487,6 +494,14 @@ namespace PicoGK
             right = right.LengthSquared() < 1e-10f ? Vector3.UnitX : Vector3.Normalize(right);
             Vector3 up = Vector3.Normalize(Vector3.Cross(view, right));
 
+            if (swapXZ)
+            {
+                // Swap world X <-> Z so X-axis rocket thrust chamber stands upright along +Z!
+                rowR = new Vector3(right.Z, right.Y, right.X);
+                rowU = new Vector3(up.Z,    up.Y,    up.X);
+                rowV = new Vector3(view.Z,  view.Y,  view.X);
+                return;
+            }
             if (!horizontalZ)
             {
                 rowR = right; rowU = up; rowV = view;

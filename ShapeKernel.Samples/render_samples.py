@@ -1,49 +1,66 @@
+#!/usr/bin/env python3
 """
-4-Panel Engineering Showcase PNG of ShapeKernel.Samples (using Sh.Run(...) zero-boilerplate API!):
-  1. Open Gyroid Lattice Vase (Isometric)
-  2. Open Gyroid Lattice Vase (Longitudinal Cutaway X-Z — showing continuous TPMS walls!)
+4-Panel LEAP 71 Translucent Crystal-Glass Showcase of ShapeKernel.Samples Gyroid Vases (ZERO STL mesh lines!):
+  1. Open Gyroid Lattice Vase (Isometric Crystal Aqua Glass)
+  2. Open Gyroid Lattice Vase (Longitudinal Cutaway X-Z)
   3. Hybrid Watertight Liner + Exposed Gyroid Structural Jacket Vessel (Cutaway)
-  4. Helical Fluted Organic Vase (SurfaceModulation.WithHelicalFlutes)
+  4. Helical Fluted Organic Vase (Amber-Copper Glass)
 """
-import os, sys
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.normpath(os.path.join(BASE_DIR, "..", "ShapeKernel.V2Showcase")))
-from render_v2_plates import load_stl, render_scene
+
+import os
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT_DIR  = os.path.join(BASE_DIR, "bin", "Release", "net9.0", "Output_STL")
-SAVE_PNG = os.path.join(BASE_DIR, "ShapeKernel_Samples_GyroidVase.png")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.normpath(os.path.join(BASE_DIR, "..", "docs")))
+from studio_render import stl_stats, add_leap71_studio_gradient, make_part, render_glass_panel
+
+OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE_DIR, "bin", "Release", "net9.0", "Output_STL")
+
 
 def main():
-    v1, mb1 = load_stl(os.path.join(OUT_DIR, "Sample_01_Gyroid_Vase.stl"))
-    v2, mb2 = load_stl(os.path.join(OUT_DIR, "Sample_02_Hybrid_Gyroid_Vessel.stl"))
-    v3, mb3 = load_stl(os.path.join(OUT_DIR, "Sample_03_Helical_Fluted_Vase.stl"))
+    p1 = os.path.join(OUT_DIR, "Sample_01_Gyroid_Vase.stl")
+    p2 = os.path.join(OUT_DIR, "Sample_02_Hybrid_Gyroid_Vessel.stl")
+    p3 = os.path.join(OUT_DIR, "Sample_03_Helical_Fluted_Vase.stl")
+    n1, mb1 = stl_stats(p1); n2, mb2 = stl_stats(p2); n3, mb3 = stl_stats(p3)
 
-    p1 = render_scene([(v1, (0.45, 0.86, 0.88), None, False)], W=780, H=780, elev=22, azim=35, swap_xz=False)
-    p2 = render_scene([(v1, (0.45, 0.86, 0.88), lambda m: m[:, 1] >= 0.0, True)], W=780, H=780, elev=14, azim=-82, swap_xz=False)
-    p3 = render_scene([(v2, (0.78, 0.84, 0.92), lambda m: m[:, 1] >= 0.0, True)], W=780, H=780, elev=16, azim=-72, swap_xz=False)
-    p4 = render_scene([(v3, (0.86, 0.72, 0.56), None, False)], W=780, H=780, elev=20, azim=35, swap_xz=False)
+    fig, axes = plt.subplots(2, 2, figsize=(15.8, 14.2), dpi=150)
+    plt.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.02, wspace=0.04, hspace=0.16)
+    add_leap71_studio_gradient(fig)
+    fig.suptitle(
+        "ShapeKernel v2.0 · Amostras Sh.Run(...) em Vidro Translúcido (Estilo LEAP 71) — Vasos Giroide TPMS",
+        color="#111d2b", fontsize=14.4, fontweight="bold", y=0.968,
+    )
 
-    fig, axes = plt.subplots(2, 2, figsize=(15.5, 14.8), dpi=155, facecolor="#0b132b")
-    fig.suptitle("ShapeKernel v2.0 · Amostras de Geração Rápida com Sh.Run(...) — Vaso Giroide TPMS",
-                 color="#f0f4f8", fontsize=14.8, fontweight="bold", y=0.965)
-    fig.text(0.5, 0.935, "Gerado em ~40 linhas C# usando apenas ShapeKernel · Otimização QEM nativa (≤ 25 µm) · Open/NM = 0/0 · Exportação .STL + .3MF",
-             ha="center", color="#9fb3c8", fontsize=10.3)
+    render_glass_panel(
+        axes[0, 0], [make_part(p1, (0.04, 0.68, 0.84), alpha_core=0.15, alpha_rim=0.78)],
+        width=840, azim_deg=-35, elev_deg=20,
+        title="1. Vaso Giroide TPMS Aberto (Isométrica)",
+        subtitle=f"BasePipe + BaseTpmsVolume.Sheet(Gyroid) · {n1:,} tris ({mb1:.2f} MB)",
+    )
+    render_glass_panel(
+        axes[0, 1], [make_part(p1, (0.10, 0.56, 0.90), alpha_core=0.18, alpha_rim=0.82, clip_axis=1, clip_val=0.0, clip_keep_greater=True)],
+        width=840, azim_deg=-82, elev_deg=14,
+        title="2. Vaso Giroide TPMS — Corte Longitudinal X-Z",
+        subtitle="Paredes contínuas TPMS soldadas à base e borda superior (Open/NM = 0/0)",
+    )
+    render_glass_panel(
+        axes[1, 0], [make_part(p2, (0.05, 0.72, 0.52), alpha_core=0.16, alpha_rim=0.80, clip_axis=1, clip_val=0.0, clip_keep_greater=True)],
+        width=840, azim_deg=-72, elev_deg=16,
+        title="3. Vaso Híbrido (Liner Estanque + Camisa Giroide)",
+        subtitle=f"Parede dupla estanque com jaqueta estrutural TPMS · {n2:,} tris ({mb2:.2f} MB)",
+    )
+    render_glass_panel(
+        axes[1, 1], [make_part(p3, (0.90, 0.44, 0.14), alpha_core=0.15, alpha_rim=0.78)],
+        width=840, azim_deg=-35, elev_deg=20,
+        title="4. Vaso Helicoidal Estriado (SurfaceModulation)",
+        subtitle=f"18 estrias helicoidais contínuas · {n3:,} tris ({mb3:.2f} MB)",
+    )
+    out = os.path.join(BASE_DIR, "ShapeKernel_Samples_GyroidVase.png")
+    fig.savefig(out, dpi=150); plt.close(fig); print(f"Saved: {out}")
 
-    titles = [
-        f"1. Vaso Orgânico em Estrutura Giroide (TPMS)\nBasePipe + BaseTpmsVolume(Gyroid) · {len(v1):,} tris · {mb1:.2f} MB STL",
-        "2. Vaso Giroide — Corte Longitudinal (X-Z)\nParede contínua autoportante de superfície mínima (1,9 mm)",
-        f"3. Vaso Híbrido (Liner Estanque + Jaqueta Giroide)\nCorte X-Z · {len(v2):,} tris · {mb2:.2f} MB STL (Al6061-T6)",
-        f"4. Vaso Canelado Helicoidal (SurfaceModulation)\n18 canais helicoidais · {len(v3):,} tris · {mb3:.2f} MB STL (Ti6Al4V)",
-    ]
-    for ax, im, t in zip(axes.ravel(), [p1, p2, p3, p4], titles):
-        ax.imshow(im); ax.set_title(t, color="#f0f4f8", fontsize=10.4, fontweight="bold", pad=8); ax.axis("off")
-
-    fig.subplots_adjust(left=0.03, right=0.97, top=0.885, bottom=0.03, wspace=0.06, hspace=0.16)
-    fig.savefig(SAVE_PNG, dpi=155, facecolor="#0b132b"); plt.close(fig)
-    print(f"Saved: {SAVE_PNG}")
 
 if __name__ == "__main__":
     main()
