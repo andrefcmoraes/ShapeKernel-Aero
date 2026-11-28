@@ -611,9 +611,15 @@ namespace StlQemOptimizer
     {
         private static int Main(string[] args)
         {
+            if (args.Length >= 3 && args[0].Equals("--render", StringComparison.OrdinalIgnoreCase))
+            {
+                PicoGK.AeroGlassRenderer.RenderSceneJsonToPng(args[1], args[2]);
+                return 0;
+            }
             if (args.Length < 2)
             {
                 Console.WriteLine("Usage: StlQemOptimizer <input.stl> <output.stl> [max_err_mm=0.020] [min_ratio=0.10] [--3mf]");
+                Console.WriteLine("       StlQemOptimizer --render <scene.json> <output.png>");
                 return 1;
             }
 

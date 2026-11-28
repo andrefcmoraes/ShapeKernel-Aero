@@ -8,4 +8,7 @@
     <Optimize>true</Optimize>
     <TieredPGO>true</TieredPGO>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\PicoGK.Aero\AeroGlassRenderer.cs" Link="AeroGlassRenderer.cs" />
+  </ItemGroup>
 </Project>
