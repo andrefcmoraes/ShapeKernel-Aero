@@ -19,8 +19,8 @@ ShapeKernel v2.0  (Parametric Engineering Geometry & Exact ||∇d||=1 SDF Module
       Gyroid · Schwarz-P (Schwarz) · Diamond (Schwarz-D) · Split-P · Lidinoid
       Topologies: TPMS Sheet-Based (uniform wall) & TPMS Skeletal-Based (calibrated relative density)
       Mapping: 3D Cartesian, Cylindrical Polar, anisotropic cells & functional grading
-  • Turbomachinery & Propulsion EDF: MicroJetEdf + NacaAirfoilA08 (BEM hyperbolic pitch/chord + exact 3D cylindrical
-      NACA a=0.8 airfoil lofted rotor & deswirl stators per Guo & Zhou 2022, elliptical bellmouth, converging nozzle & conformal 60° Isogrid duct)
+  • Turbomachinery & Propulsion EDF: NacaAirfoilA08, BaseEdfRotor & BaseEdfStator (standalone BEM hyperbolic-twist
+      3D cylindrical NACA a=0.8 lofted rotor/stators for ANY EDF diameter per Guo & Zhou 2022) + MicroJetEdf (conformal 60° Isogrid duct)
   • Hermetic Pressure Components: HermeticORingGland (AS568/ISO 3601), HelicalThreadOps (ISO Metric),
       SymmetricTaperedCylindricalIsogrid & HermeticN2OOpener (triple-seal 8g N2O cartridge piercer)
   • MeridianSdfGrid2D (parallel 15–35 µm Euclidean 2D SDF) & RocketChamberMeridian
@@ -34,6 +34,7 @@ ShapeKernel v2.0  (Parametric Engineering Geometry & Exact ||∇d||=1 SDF Module
 PicoGK.Aero  (Customized Aerospace Extension directly inside namespace PicoGK)
   • In-memory Adaptive Garland-Heckbert QEM Decimation with Strict 2-Manifold Link Condition
   • Native compressed indexed .3MF export & sub-voxel OpenVDB speck sanitizer
+  • AeroGlassRenderer — C# Per-Pixel Phong + 14-Layer K-Buffer Optical Glass Studio Renderer (LEAP 71 style, 0% STL mesh lines!)
   • Automated MeshAuditReport (Open/NM edges, Connected Shells, Euler χ, RMS µm, alloy mass)
   • 1-line Boolean clash audit (vA.fClashVolumeMM3(vB)) & ISO 228-1 BSP / L-PBF alloy presets
        │
@@ -153,6 +154,12 @@ Sh.Run(args, fDefaultVoxelMM: 0.28f, outDir =>
 
     Sh.ExportPart(vSplitPSheet, Path.Combine(outDir, "SplitP_Sheet_Vase.stl"), AeroMaterial.Inconel718);
     Sh.ExportPart(vLidSkeletal, Path.Combine(outDir, "Lidinoid_Skeletal_Vase.stl"), AeroMaterial.Ti6Al4V);
+
+    // 3. Standalone Custom 70 mm EDF Rotor & Deswirl Stators (Guo & Zhou BEM + NACA a=0.8)
+    using Voxels vEdfRotor  = new BaseEdfRotor(hubRadiusMM: 14f, tipRadiusMM: 34.4f, bladeCount: 9, designRpm: 28000f,
+        designAxialVelMS: 42f, rootChordMM: 13f, maxChordMM: 18f, tipChordMM: 15f).voxConstruct();
+    using Voxels vEdfStator = new BaseEdfStator(hubRadiusMM: 14f, outerRadiusMM: 35f, statorCount: 7).voxConstruct();
+    Sh.ExportPart(vEdfRotor, Path.Combine(outDir, "EDF70_Rotor.stl"), AeroMaterial.AlSi10Mg, QemPreset.Metrological);
 });
 ```
 
