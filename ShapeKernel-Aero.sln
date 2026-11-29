@@ -22,7 +22,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeKernel.HybridRocketCha
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeKernel.WormGearDrive", "ShapeKernel.WormGearDrive\ShapeKernel.WormGearDrive.csproj", "{A1B2C3D4-1010-4A00-9010-000000000010}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeKernel.V21NoyronDemo", "ShapeKernel.V21NoyronDemo\ShapeKernel.V21NoyronDemo.csproj", "{A1B2C3D4-1011-4A00-9011-000000000011}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeKernel.V21NewtonDemo", "ShapeKernel.V21NewtonDemo\ShapeKernel.V21NewtonDemo.csproj", "{A1B2C3D4-1011-4A00-9011-000000000011}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

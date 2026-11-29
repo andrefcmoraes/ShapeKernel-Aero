@@ -1,5 +1,5 @@
 // =============================================================================
-// ShapeKernel v2.1 (Noyron-Class Core) — Fluent Algebraic SDF Field Graph
+// ShapeKernel v2.1 (Newton-Class Core) — Fluent Algebraic SDF Field Graph
 //   - Composable operator-overloaded implicit geometry: | (union), & (intersect),
 //     - (subtract), ~ (invert), plus C² smooth/round/chamfer Booleans!
 //   - Spatial transforms, symmetry mirroring, polar arrays, shells, offsets &
@@ -15,7 +15,7 @@ namespace ShapeKernel
 {
     /// <summary>
     /// Composable, operator-overloaded Signed Distance Field (SDF) node implementing <see cref="IImplicit"/>.
-    /// Enables Noyron-style declarative geometry algebra without manual <see cref="LambdaField"/> boilerplate.
+    /// Enables Newton-style declarative geometry algebra without manual <see cref="LambdaField"/> boilerplate.
     /// </summary>
     public sealed class SdfField : IImplicit
     {

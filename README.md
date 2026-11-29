@@ -1,4 +1,4 @@
-# ShapeKernel-Aero (`PicoGK.Aero` + `ShapeKernel v2.1` — Noyron-Class CEM)
+# ShapeKernel-Aero (`PicoGK.Aero` + `ShapeKernel v2.1` — Newton-Class CEM)
 
 Industrial Computational Engineering Model (CEM) & Aerospace Propulsion Kernel in **C# / .NET** built on top of **[PicoGK 2.4.0](https://github.com/leap71/PicoGK)** (OpenVDB), engineered for **Physics-IN $\rightarrow$ Hardware-OUT synthesis**, **L-PBF/SLM Metal 3D Printing**, automated **DfAM Overhang & Min-Wall Physics Gating**, typed **`MatingInterface`** multi-part assemblies, watertight 2-manifold meshes (`Open/NM = 0/0`), adaptive **Garland-Heckbert QEM** (`-80%` to `-96%` STL size at `< 10 µm` RMS), native **`.3MF`** export, automated **$N \times N$ DFA clash audits**, and continuum **FEA**.
 
@@ -7,10 +7,10 @@ Industrial Computational Engineering Model (CEM) & Aerospace Propulsion Kernel i
 ## Architecture (3-Layer Modular Stack — `ShapeKernel v2.1`)
 
 ```text
-Your Application (ShapeKernel.V21NoyronDemo, ShapeKernel.WormGearDrive, ShapeKernel.HybridRocketChamber, ShapeKernel.MicroJetEdf, ...)
+Your Application (ShapeKernel.V21NewtonDemo, ShapeKernel.WormGearDrive, ShapeKernel.HybridRocketChamber, ShapeKernel.MicroJetEdf, ...)
        │  Single reference: <ProjectReference Include="..\ShapeKernel\ShapeKernel.csproj" />
        ▼
-ShapeKernel v2.1  (Modular Noyron-Class Computational Engineering Model)
+ShapeKernel v2.1  (Modular Newton-Class Computational Engineering Model)
   ├── Core/
   │     • FieldGraph (SdfField fluent operator algebra: |, &, -, ~, RoundUnion, SmoothUnion, PolarRepeatX/Z, Shell, AutoPhaseShift)
   │     • DfamPhysicsAuditor (automated L-PBF overhang >45° % audit, inward SDF min-wall probing, trapped-powder Shells==1 check)
@@ -45,10 +45,10 @@ PicoGK 2.4.0  (C++/OpenVDB native voxelization, Booleans, Marching Cubes & OpenG
 
 ## Visual Benchmarks & Generated Hardware
 
-### 1. ShapeKernel v2.1 Noyron-Class Pipeline — 35 N @ 20 bar Physics-Synthesized Hybrid Thruster + Auto-Mated Injector (`ShapeKernel.V21NoyronDemo`)
+### 1. ShapeKernel v2.1 Newton-Class Pipeline — 35 N @ 20 bar Physics-Synthesized Hybrid Thruster + Auto-Mated Injector (`ShapeKernel.V21NewtonDemo`)
 End-to-end demonstration of `RocketPropulsionSolver` (mission thrust `35 N`, `Pc = 20 bar`, `2.5 s` burn, `SS 316L` $\rightarrow$ auto-sized throat Ø `4.09 mm`, Summerfield-safe Rao bell $\varepsilon = 4.90$, Bartz peak `7.93 MW/m²`, `0.80 → 2.80 mm` variable heat-sink wall), typed **`MatingInterface`** 1:1 coupling to a monolithic 6-bolt $\text{N}_2\text{O}$ teardrop injector head built via fluent **`SdfField`** operator algebra, certified by **`DfamPhysicsAuditor`** and **`EngineeringAssembly`** — **`0.140 mm` voxel, `Open/NM = 0/0`, `Shells = 1` on all 5 volumes, `3/3 DFA PASS: 0.0000 mm³` clash, `152.3 g` total SS 316L hardware (`88.0 g` chamber + `64.2 g` injector)**.
 
-![ShapeKernel v2.1 Noyron Physics-to-Hardware Thruster System](docs/images/ShapeKernel_v21_Noyron_Thruster_System.png)
+![ShapeKernel v2.1 Newton Physics-to-Hardware Thruster System](docs/images/ShapeKernel_v21_Newton_Thruster_System.png)
 
 ### 2. Parametric Industrial Worm & Single-Enveloping Worm-Gear Drive — DIN 3975 / ISO 10828 (`ShapeKernel.WormGearDrive`)
 Fully parametric mechanical gear drive built via `WormGearDriveSpec` (`m_x`, `z_1`, `z_2`, `q`, `alpha_n`, RH/LH hand, backlash, keyways, bearing seats & pedestal dimensions): **DIN 3975 Type ZA cylindrical worm** (`m = 3.0 mm`, `z₁ = 1`, `z₂ = 24`, `24:1` self-locking ratio, $\gamma = 6.34^\circ$, `C = 49.50 mm`), **exact kinematically hobbed single-enveloping throated bronze worm wheel** (concave toroidal throat + 6 web lightening holes + DIN 6885 keyway), **keyed output shaft**, and **ribbed industrial baseplate with 2× wheel pillow-blocks & 2× arched worm bearing towers** — **`0.220 mm` voxel, `-90.9%` to `-96.0%` QEM (`RMS = 0.2–1.9 µm`, `Open/NM = 0/0`, `Shells = 1` on all 4 parts, `6/6 DFA PASS: 0.0000 mm³` clash at both `0°` and `180°` kinematic rotation!)**.
@@ -118,9 +118,9 @@ dotnet build ShapeKernel-Aero.sln -c Release
 
 ### Run Any Included Project
 ```powershell
-# 0. ShapeKernel v2.1 Noyron Demo (Physics-IN -> 35N @ 20 bar Thruster + Auto-Mated Injector + DfAM & DFA!)
-dotnet run --project ShapeKernel.V21NoyronDemo -c Release -- 0.140 --exit
-python ShapeKernel.V21NoyronDemo/render_v21_noyron.py
+# 0. ShapeKernel v2.1 Newton Demo (Physics-IN -> 35N @ 20 bar Thruster + Auto-Mated Injector + DfAM & DFA!)
+dotnet run --project ShapeKernel.V21NewtonDemo -c Release -- 0.140 --exit
+python ShapeKernel.V21NewtonDemo/render_v21_newton.py
 
 # 0A. Parametric Industrial Worm & Single-Enveloping Worm-Gear Drive (DIN 3975, all CLI params editable!)
 dotnet run --project ShapeKernel.WormGearDrive -c Release -- 0.220 --m 3.0 --z1 1 --z2 24 --q 9.0 --exit

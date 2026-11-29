@@ -1,5 +1,5 @@
 // =============================================================================
-// ShapeKernel v2.1 (Noyron-Class Propulsion) — Physics-IN -> Hardware-OUT
+// ShapeKernel v2.1 (Newton-Class Propulsion) — Physics-IN -> Hardware-OUT
 // Rocket Propulsion Sizing Engine:
 //   - Solves isentropic 1D nozzle flow, optimal expansion ratio with automatic
 //     Summerfield sea-level flow-separation clamp (Pe >= 0.42 * Pa)
@@ -90,7 +90,7 @@ namespace ShapeKernel
     }
 
     /// <summary>
-    /// Noyron-style Physics-to-Hardware Rocket Propulsion Solver.
+    /// Newton-style Physics-to-Hardware Rocket Propulsion Solver.
     /// Converts high-level mission requirements directly into manufacturable <see cref="HybridChamberSpec"/> hardware!
     /// </summary>
     public static class RocketPropulsionSolver

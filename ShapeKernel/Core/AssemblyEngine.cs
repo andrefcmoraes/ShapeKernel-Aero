@@ -1,10 +1,10 @@
 // =============================================================================
-// ShapeKernel v2.1 (Noyron-Class Core) — Parametric Assembly Engine &
+// ShapeKernel v2.1 (Newton-Class Core) — Parametric Assembly Engine &
 // Typed Mating Interfaces:
 //   - MatingInterface: strongly typed mechanical/fluid flange interface contract
 //     so downstream subsystems (injectors, valves, ducts) auto-adapt 1:1!
 //   - EngineeringAssembly: automated NxN Boolean DFA clash matrix + QEM export
-//     + L-PBF DfAM Physics Audit + unified Noyron Certification Report!
+//     + L-PBF DfAM Physics Audit + unified Newton Certification Report!
 // =============================================================================
 
 using System;
@@ -50,7 +50,7 @@ namespace ShapeKernel
     }
 
     /// <summary>
-    /// Noyron-class system assembly verifier: runs full N×N Boolean DFA clash matrix,
+    /// Newton-class system assembly verifier: runs full N×N Boolean DFA clash matrix,
     /// QEM .STL/.3MF export, and L-PBF DfAM overhang/wall certification in a single call!
     /// </summary>
     public sealed class EngineeringAssembly
@@ -75,12 +75,12 @@ namespace ShapeKernel
             return this;
         }
 
-        public bool CertifyAndExport(string outDir, string? headerNotes = null, string reportFileName = "Noyron_System_Certification_Report.txt")
+        public bool CertifyAndExport(string outDir, string? headerNotes = null, string reportFileName = "Newton_System_Certification_Report.txt")
         {
             Directory.CreateDirectory(outDir);
             var sb = new StringBuilder();
             sb.AppendLine("==============================================================================================================");
-            sb.AppendLine($" SHAPEKERNEL v2.1 (NOYRON-CLASS CEM) — SYSTEM CERTIFICATION REPORT: {AssemblyName}");
+            sb.AppendLine($" SHAPEKERNEL v2.1 (NEWTON-CLASS CEM) — SYSTEM CERTIFICATION REPORT: {AssemblyName}");
             sb.AppendLine($" Voxel Resolution = {Library.fVoxelSizeMM:F3} mm | Registered Parts = {m_parts.Count}");
             sb.AppendLine("==============================================================================================================");
             if (!string.IsNullOrWhiteSpace(headerNotes))
@@ -143,7 +143,7 @@ namespace ShapeKernel
             sb.AppendLine($"   DFA Clash Score: {pairsPassed}/{pairsChecked} pairs ZERO interference");
             sb.AppendLine("==============================================================================================================");
             bool overall = allMeshPass && allDfamPass && allClashPass;
-            sb.AppendLine($" OVERALL NOYRON v2.1 SYSTEM VERDICT: {(overall ? "CERTIFIED PASS 100%" : "REVIEW WARNINGS ABOVE")}");
+            sb.AppendLine($" OVERALL NEWTON v2.1 SYSTEM VERDICT: {(overall ? "CERTIFIED PASS 100%" : "REVIEW WARNINGS ABOVE")}");
             sb.AppendLine("==============================================================================================================");
 
             string text = sb.ToString();

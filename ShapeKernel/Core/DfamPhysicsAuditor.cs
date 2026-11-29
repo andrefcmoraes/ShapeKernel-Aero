@@ -1,5 +1,5 @@
 // =============================================================================
-// ShapeKernel v2.1 (Noyron-Class Core) — Automated L-PBF / SLM DfAM Physics Gate
+// ShapeKernel v2.1 (Newton-Class Core) — Automated L-PBF / SLM DfAM Physics Gate
 //   - Computes exact downward-facing overhang triangle area % (> critical angle)
 //     excluding build-plate contact faces, locating the exact worst hotspot (X,Y,Z)!
 //   - Probes minimum wall thickness compliance against alloy L-PBF limits using
@@ -62,7 +62,7 @@ namespace ShapeKernel
     }
 
     /// <summary>
-    /// Geometry-level L-PBF/SLM manufacturability physics auditor (Noyron pre-release gate).
+    /// Geometry-level L-PBF/SLM manufacturability physics auditor (Newton pre-release gate).
     /// </summary>
     public static class DfamPhysicsAuditor
     {

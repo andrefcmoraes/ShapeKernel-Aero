@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LEAP 71 Translucent + Frosted Studio Showcase for ShapeKernel v2.1 (Noyron-Class CEM):
+LEAP 71 Translucent + Frosted Studio Showcase for ShapeKernel v2.1 (Newton-Class CEM):
 Physics-Synthesized 35 N @ 20 bar N2O/Paraffin Hybrid Thruster + Auto-Mated 6-Bolt Monolithic Injector Cap.
 """
 
@@ -22,14 +22,14 @@ from studio_render import (
 )
 
 OUT_DIR  = os.path.join(BASE_DIR, "bin", "Release", "net9.0", "Output_STL")
-STL_CH   = os.path.join(OUT_DIR, "NoyronV21_01_HybridChamber_SS316L.stl")
-STL_INJ  = os.path.join(OUT_DIR, "NoyronV21_02_InjectorCap_SS316L.stl")
-STL_GRN  = os.path.join(OUT_DIR, "NoyronV21_03_ParaffinGrain.stl")
-STL_GAS  = os.path.join(OUT_DIR, "NoyronV21_04_ChamberHotGasCore.stl")
-STL_N2O  = os.path.join(OUT_DIR, "NoyronV21_05_InjectorFluidCore.stl")
+STL_CH   = os.path.join(OUT_DIR, "NewtonV21_01_HybridChamber_SS316L.stl")
+STL_INJ  = os.path.join(OUT_DIR, "NewtonV21_02_InjectorCap_SS316L.stl")
+STL_GRN  = os.path.join(OUT_DIR, "NewtonV21_03_ParaffinGrain.stl")
+STL_GAS  = os.path.join(OUT_DIR, "NewtonV21_04_ChamberHotGasCore.stl")
+STL_N2O  = os.path.join(OUT_DIR, "NewtonV21_05_InjectorFluidCore.stl")
 
-SAVE_DOCS  = os.path.join(REPO_ROOT, "docs", "images", "ShapeKernel_v21_Noyron_Thruster_System.png")
-SAVE_LOCAL = os.path.join(BASE_DIR, "ShapeKernel_v21_Noyron_Thruster_System.png")
+SAVE_DOCS  = os.path.join(REPO_ROOT, "docs", "images", "ShapeKernel_v21_Newton_Thruster_System.png")
+SAVE_LOCAL = os.path.join(BASE_DIR, "ShapeKernel_v21_Newton_Thruster_System.png")
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
     add_leap71_studio_gradient(fig)
 
     fig.suptitle(
-        "ShapeKernel v2.1 (Noyron-Class CEM) — Motor Híbrido 35 N @ 20 bar Sintetizado Direto da Física",
+        "ShapeKernel v2.1 (Newton-Class CEM) — Motor Híbrido 35 N @ 20 bar Sintetizado Direto da Física",
         color="#0f202c", fontsize=14.8, fontweight="bold", y=0.968
     )
     fig.text(

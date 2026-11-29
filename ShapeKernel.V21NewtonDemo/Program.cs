@@ -1,7 +1,7 @@
 // =============================================================================
-// ShapeKernel v2.1 — Noyron-Class Computational Engineering Verification Demo
+// ShapeKernel v2.1 — Newton-Class Computational Engineering Verification Demo
 //
-// Demonstrates ALL 5 ShapeKernel v2.1 Noyron Pillars end-to-end:
+// Demonstrates ALL 5 ShapeKernel v2.1 Newton Pillars end-to-end:
 //   1. Physics-IN -> Hardware-OUT: RocketPropulsionSolver takes ONLY mission
 //      specs (35 N @ 20 bar, N2O/Paraffin, 2.5 s burn, SS 316L) and auto-sizes
 //      throat, Summerfield-safe Rao bell, Bartz thermal walls & fractal flange!
@@ -21,21 +21,21 @@ using System.Numerics;
 using PicoGK;
 using ShapeKernel;
 
-namespace ShapeKernel.V21NoyronDemo
+namespace ShapeKernel.V21NewtonDemo
 {
     internal static class Program
     {
         private static void Main(string[] args)
         {
-            Sh.Run(args, fDefaultVoxelMM: 0.140f, RunNoyronPipeline);
+            Sh.Run(args, fDefaultVoxelMM: 0.140f, RunNewtonPipeline);
         }
 
-        private static void RunNoyronPipeline(string outDir)
+        private static void RunNewtonPipeline(string outDir)
         {
             // =================================================================
             // STEP 1: PHYSICS-IN -> HARDWARE-OUT (ZERO MANUAL GEOMETRY TYPING!)
             // =================================================================
-            Library.Log("[Noyron v2.1] Step 1: Solving 35 N @ 20 bar N2O/Paraffin Hybrid Thruster from first-principles physics...");
+            Library.Log("[Newton v2.1] Step 1: Solving 35 N @ 20 bar N2O/Paraffin Hybrid Thruster from first-principles physics...");
             var dp = RocketPropulsionSolver.SolveFromThrust(
                 targetThrustN: 35.0f,
                 chamberPressureBar: 20.0f,
@@ -50,7 +50,7 @@ namespace ShapeKernel.V21NoyronDemo
             var chamber     = new HybridHeatSinkChamber(chamberSpec, meridianGridStepMM: 0.025f);
             var flangeIface = RocketPropulsionSolver.ExtractFlangeInterface(chamber);
 
-            Library.Log("[Noyron v2.1] Step 2: Synthesizing SS 316L Draco Chamber + Hot-Gas Core + Paraffin Grain...");
+            Library.Log("[Newton v2.1] Step 2: Synthesizing SS 316L Draco Chamber + Hot-Gas Core + Paraffin Grain...");
             var (vChamber, vHotGas) = chamber.voxConstruct();
             using var vGrain        = chamber.voxConstructParaffinGrain();
 
@@ -58,7 +58,7 @@ namespace ShapeKernel.V21NoyronDemo
             // STEP 2: AUTO-MATED 6-BOLT INJECTOR HEAD VIA FLUENT SdfField GRAPH!
             // Driven 100% by chamber's exported MatingInterface (zero magic numbers!)
             // =================================================================
-            Library.Log("[Noyron v2.1] Step 3: Building Auto-Mated 6-Bolt N2O Swirl/Impinging Injector Cap via SdfField algebra...");
+            Library.Log("[Newton v2.1] Step 3: Building Auto-Mated 6-Bolt N2O Swirl/Impinging Injector Cap via SdfField algebra...");
             float xMate = flangeIface.Frame.vecPosition.X - 0.20f; // 0.20 mm assembly gasket/clearance plane (0.0000 mm³ clash!)
             float flangeT = 4.60f;
             float xFlangeBack = xMate - flangeT;
@@ -119,7 +119,7 @@ namespace ShapeKernel.V21NoyronDemo
             var (vInjector, vInjFluid) = DualFluidSolidBuilder.voxSynthesize(injOuter, injFluid, bInj);
 
             // =================================================================
-            // STEP 3: UNIFIED NOYRON SYSTEM CERTIFICATION (QEM + DFAM + N×N DFA!)
+            // STEP 3: UNIFIED NEWTON SYSTEM CERTIFICATION (QEM + DFAM + N×N DFA!)
             // =================================================================
             var paraffinMat = new AeroMaterial("Paraffin_C32H66", 0.90, 0.25, 0.40, 2.0, 4.0);
             var chamberSdf  = new LambdaField(p => MathF.Max(chamber.EvalOuterSolidSdf(p), -chamber.EvalHotGasBoreSdf(p)));
@@ -131,7 +131,7 @@ namespace ShapeKernel.V21NoyronDemo
                     .Add(new AssemblyPart
                     {
                         Name         = "HybridChamber_SS316L",
-                        FileNameStl  = "NoyronV21_01_HybridChamber_SS316L.stl",
+                        FileNameStl  = "NewtonV21_01_HybridChamber_SS316L.stl",
                         Voxels       = vChamber,
                         Material     = AeroMaterial.SS316L,
                         QemPreset    = QemPreset.Metrological,
@@ -141,7 +141,7 @@ namespace ShapeKernel.V21NoyronDemo
                     .Add(new AssemblyPart
                     {
                         Name         = "InjectorCap_SS316L",
-                        FileNameStl  = "NoyronV21_02_InjectorCap_SS316L.stl",
+                        FileNameStl  = "NewtonV21_02_InjectorCap_SS316L.stl",
                         Voxels       = vInjector,
                         Material     = AeroMaterial.SS316L,
                         QemPreset    = QemPreset.Metrological,
@@ -152,7 +152,7 @@ namespace ShapeKernel.V21NoyronDemo
                     .Add(new AssemblyPart
                     {
                         Name         = "ParaffinFuelGrain",
-                        FileNameStl  = "NoyronV21_03_ParaffinGrain.stl",
+                        FileNameStl  = "NewtonV21_03_ParaffinGrain.stl",
                         Voxels       = vGrain,
                         Material     = paraffinMat,
                         QemPreset    = QemPreset.Metrological,
@@ -161,7 +161,7 @@ namespace ShapeKernel.V21NoyronDemo
                     .Add(new AssemblyPart
                     {
                         Name         = "Chamber_HotGasCore",
-                        FileNameStl  = "NoyronV21_04_ChamberHotGasCore.stl",
+                        FileNameStl  = "NewtonV21_04_ChamberHotGasCore.stl",
                         Voxels       = vHotGas,
                         Material     = AeroMaterial.N2O_Liq_20C,
                         QemPreset    = QemPreset.Metrological,
@@ -171,7 +171,7 @@ namespace ShapeKernel.V21NoyronDemo
                     .Add(new AssemblyPart
                     {
                         Name         = "Injector_N2OFluidCore",
-                        FileNameStl  = "NoyronV21_05_InjectorFluidCore.stl",
+                        FileNameStl  = "NewtonV21_05_InjectorFluidCore.stl",
                         Voxels       = vInjFluid,
                         Material     = AeroMaterial.N2O_Liq_20C,
                         QemPreset    = QemPreset.Metrological,
