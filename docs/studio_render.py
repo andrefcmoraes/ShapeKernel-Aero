@@ -17,7 +17,12 @@ import matplotlib.pyplot as plt
 from PIL import Image
 
 REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-RENDER_EXE = os.path.join(REPO_ROOT, "StlQemOptimizer", "bin", "Release", "net9.0", "StlQemOptimizer.exe")
+_RENDER_DIR = os.path.join(REPO_ROOT, "StlQemOptimizer", "bin", "Release", "net9.0")
+RENDER_EXE = (
+    os.path.join(_RENDER_DIR, "StlQemOptimizer.exe")
+    if os.path.exists(os.path.join(_RENDER_DIR, "StlQemOptimizer.exe"))
+    else os.path.join(_RENDER_DIR, "StlQemOptimizer")
+)
 
 # Exact signature LEAP 71 clean light architectural pearl-to-silver studio cyclorama gradient!
 LEAP71_BG_TOP = (0.968, 0.974, 0.984)

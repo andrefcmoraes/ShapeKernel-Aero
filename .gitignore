@@ -31,3 +31,9 @@ Original_Ref_Inspect.png
 # Keep rendered showcase PNGs exclusively inside docs/images/
 *.png
 !docs/images/*.png
+
+# Compiled C++ CFD executables
+cfd1_hotgas_Lstar085
+cfd2_regen_circuit
+cfd_2d_axisym
+
